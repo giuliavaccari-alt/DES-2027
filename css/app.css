@@ -277,3 +277,5 @@ body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; background: r
 .is-flow .fm-bar { min-height: 24px !important; }
 .is-flow .fm-fllabel.fm-bar { width: auto !important; align-self: flex-start; padding: 0 14px; font-size: inherit; }
 .is-flow .fm-fllabel.fm-bar > .fm-tx { text-align: center !important; }
+.fm-intro-note { margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid rgb(74,74,74); background: rgb(240,240,240); border-radius: 4px; line-height: 1.4; }
+.is-flow .fm-flcmd { flex-wrap: wrap; }

@@ -531,7 +531,7 @@
           const objs = isList && part.kind !== 4 ? part.objs.filter(o => o.t !== 'text') : part.objs;
           pe.style.minHeight = part.kind === 12 ? part.size + 'px' : '0';
           pe.style.height = objs.length ? 'auto' : (part.kind === 12 ? part.size + 'px' : '0');
-          if (objs.length) pe.appendChild(this.flowObjs(objs, ctx, this.binds, part, L.width));
+          if (objs.length) pe.appendChild(this.flowObjs(objs, ctx, this.binds, part, L.width, part.kind === 4));
         } else this.renderObjs(part.objs, pe, ctx, part.abs, this.binds, part);
         height += part.size;
       }
@@ -731,7 +731,7 @@
       }
       return (part._flowObjs = out);
     }
-    flowObjs(objs, ctx, binds, part, W) {
+    flowObjs(objs, ctx, binds, part, W, top = false) {
       const col = el('div', 'fm-flowcol');
       const FIELD = new Set(['edit', 'popup', 'checkbox', 'container', 'webviewer']);
       const items = objs.map(o => ({ o, t: o.b[0], l: o.b[1], b: o.b[0] + o.b[2], r: o.b[1] + o.b[3], over: [] }));
@@ -758,7 +758,7 @@
         for (const lb of labels) {
           if (used.has(lb)) continue;
           const lc = (lb.t + lb.b) / 2, gap = f.l - lb.r;
-          if (Math.abs(lc - fc) < 10 && gap >= -6 && gap < 200 && (!best || gap < best.gap)) best = { lb, gap };
+          if (Math.abs(lc - fc) < 10 && gap >= -70 && lb.l < f.l - 8 && gap < 200 && (!best || Math.abs(gap) < Math.abs(best.gap))) best = { lb, gap };
         }
         if (best) { used.add(best.lb); pairs.set(f, best.lb); }
       }
@@ -810,8 +810,24 @@
         const moved = new Set([].concat(...att.values()));
         ordered = [].concat(...ordered.filter(u => !moved.has(u)).map(u => att.has(u) ? [u, ...att.get(u).map(b => Object.assign(b, { t: u.b + 1000 }))] : [u]));
       }
+      // command bars (search, RESULTS, record counter, delete, SAVE & CLOSE…): kept together on one line,
+      // at the top of the record instead of wherever their column ends up
+      if (top) {
+        const isCmd = u => !u.label && !u.main.host && ((u.main.o.t === 'button' && u.main.o.b[2] <= 34 && (u.r - u.l) < 0.5 * W) || (u.main.o.t === 'text' && /\{\{/.test(u.main.o.text || '')) || (u.main.o.t === 'edit' && (u.r - u.l) <= 80));
+        const cand = ordered.filter(isCmd).sort((a, b) => a.t - b.t);
+        const rows = [];
+        for (const u of cand) { const r = rows.find(r => Math.abs(r.t - u.t) < 14); if (r) r.items.push(u); else rows.push({ t: u.t, items: [u] }); }
+        const bars = rows.filter(r => r.items.filter(u => u.main.o.t === 'button').length >= 2);
+        if (bars.length) {
+          const moved = new Set(); bars.forEach(r => { r.items.sort((a, b) => a.l - b.l); r.items.forEach(u => { u.t = r.t; moved.add(u); }); });
+          const rest = ordered.filter(u => !moved.has(u));
+          const t0 = bars[0].t; let at = rest.findIndex(u => u.t > t0 + 14 || (u.t >= t0 - 5 && !u.label && !FIELD.has(u.main.o.t))); if (at < 0) at = rest.length;
+          ordered = [...rest.slice(0, at), ...[].concat(...bars.map(r => r.items)), ...rest.slice(at)];
+          bars.forEach(r => r.items.forEach((u, i) => { u.cmd = true; if (i && rest.some(o => Math.abs(o.l - u.l) <= 6)) u.cmdBreak = true; }));   // a new layout column starts here: new line
+        }
+      }
       // 4. build the column: items on the same line (buttons, codes in a portal row) stay side by side
-      const isInline = u => !u.label && u.main.o.t !== 'portal' && u.main.o.t !== 'group' && u.main.o.t !== 'webviewer' && (u.r - u.l) < 0.5 * W && !(u.main.o.t === 'text' && u.main.over.length);
+      const isInline = u => u.cmd || !u.label && u.main.o.t !== 'portal' && u.main.o.t !== 'group' && u.main.o.t !== 'webviewer' && (u.r - u.l) < 0.5 * W && !(u.main.o.t === 'text' && u.main.over.length);
       const syncs = []; const after = [];
       const build = (it, inline) => {
         const o = it.o; const e = this.renderObj(o, ctx, binds, part, 0); if (!e) return null;
@@ -821,7 +837,7 @@
         if (o.t === 'edit') e.style.height = (h >= 30 ? Math.max(h, 64) : 36) + 'px';
         else if (o.t === 'popup') e.style.height = '36px';
         else if (o.t === 'button' || o.t === 'popover') { e.style.height = Math.max(h, 32) + 'px'; if (!inline) e.style.width = Math.min(w, W) + 'px'; }
-        else if (o.t === 'checkbox') { e.style.height = 'auto'; e.style.minHeight = Math.max(h, 22) + 'px'; if (w < 60) e.style.width = Math.max(w, 20) + 'px'; }
+        else if (o.t === 'checkbox') { e.style.height = 'auto'; e.style.minHeight = Math.max(h, 22) + 'px'; e.style.width = 'max-content'; e.style.minWidth = '24px'; }
         else if (o.t === 'text') { e.style.height = 'auto'; e.style.minHeight = (h <= 40 ? h : 0) + 'px'; }
         else if (o.t === 'webviewer') { e.style.height = 'auto'; e.style.aspectRatio = w + ' / ' + h; e.style.maxHeight = '62vh'; }
         else if (o.t === 'container') e.style.height = Math.max(Math.min(h, 360), 120) + 'px';
@@ -847,7 +863,7 @@
       };
       for (const u of ordered) {
         const inl = isInline(u);
-        if (!(inl && row && Math.abs(u.t - rowTop) < 12)) { row = null; flushAfter(); }
+        if (!(inl && row && Math.abs(u.t - rowTop) < 12 && !!u.cmd === row._cmd && !u.cmdBreak)) { row = null; flushAfter(); }
         const node = build(u.main, inl); if (!node) continue;
         const mainEl = node.classList.contains('fm-flhost') ? node.firstChild : node;
         let unitEl;
@@ -858,7 +874,7 @@
           unitEl.appendChild(node);
         } else unitEl = node;
         if (inl) {
-          if (!row) { row = el('div', 'fm-flrow'); rowTop = u.t; col.appendChild(row); }
+          if (!row) { row = el('div', 'fm-flrow' + (u.cmd ? ' fm-flcmd' : '')); row._cmd = !!u.cmd; rowTop = u.t; col.appendChild(row); }
           row.appendChild(unitEl);
         } else { col.appendChild(unitEl); }
         if (unitEl !== mainEl) syncs.push([unitEl, mainEl]);
@@ -1521,6 +1537,7 @@
   const INTRO = {
     it: {
       title: 'Benvenuto in DES 2027', sub: 'Digital Heritage Documentation · versione dimostrativa',
+      note: '<b>Si suggerisce la consultazione da computer.</b> Dal telefono la demo è disponibile in una versione semplificata.',
       body: [
         ['', 'Questa applicazione mostra come può essere strutturato un sistema di documentazione digitale dei beni culturali. Ogni bene (<b>Heritage Asset</b>) è collegato alle attività di acquisizione e produzione 3D – fotogrammetria, scansione 3D, stampa 3D – alle risorse digitali che ne derivano e agli interventi di restauro, in un\'unica scheda navigabile.'],
         ['Da dove iniziare', 'Trovi già un record compilato come esempio, <b>HA-0001 – Lia</b>, con due attività, due risorse digitali e un restauro collegati. Apri le schede correlate con <b>OPEN</b>, aggiungi nuovi elementi con <b>+</b>, prova la ricerca rapida e la <b>Advanced Research</b>.'],
@@ -1534,6 +1551,7 @@
     },
     en: {
       title: 'Welcome to DES 2027', sub: 'Digital Heritage Documentation · demo version',
+      note: '<b>We suggest viewing this demo on a computer.</b> On a phone it is available in a simplified version.',
       body: [
         ['', 'This application shows how a digital documentation system for cultural heritage can be structured. Each <b>Heritage Asset</b> is linked to its 3D acquisition and production activities – photogrammetry, 3D scanning, 3D printing – to the digital resources they produce and to its restoration treatments, all in one navigable record.'],
         ['Where to start', 'A sample record, <b>HA-0001 – Lia</b>, is already filled in, with two activities, two digital resources and one restoration linked to it. Open the related records with <b>OPEN</b>, add new items with <b>+</b>, and try the quick search and the <b>Advanced Research</b>.'],
@@ -1589,6 +1607,7 @@
       ['it', 'en'].forEach(l => { const b = el('button', l === lang ? 'on' : null, l.toUpperCase()); b.onclick = () => { lang = l; draw(); }; sw.appendChild(b); });
       head.appendChild(sw);
       const body = el('div', 'fm-intro-body'); box.appendChild(body);
+      if (t.note) { const n = el('div', 'fm-intro-note'); n.innerHTML = t.note; body.appendChild(n); }
       const dl = el('dl', 'fm-cred'); body.appendChild(dl);
       t.rows.forEach(([k, v]) => { dl.appendChild(el('dt', null, k)); const dd = el('dd'); dd.innerHTML = v; dl.appendChild(dd); });
       const n = el('p', 'fm-cred-note'); n.textContent = t.note; body.appendChild(n);
@@ -1612,6 +1631,7 @@
       ['it', 'en'].forEach(l => { const b = el('button', l === lang ? 'on' : null, l.toUpperCase()); b.onclick = () => { lang = l; draw(); }; sw.appendChild(b); });
       head.appendChild(sw);
       const body = el('div', 'fm-intro-body'); box.appendChild(body);
+      if (t.note) { const n = el('div', 'fm-intro-note'); n.innerHTML = t.note; body.appendChild(n); }
       t.body.forEach(([h, p]) => { if (h) body.appendChild(el('h4', null, h)); const para = el('p'); para.innerHTML = p; body.appendChild(para); });
       const foot = el('div', 'fm-intro-foot'); box.appendChild(foot);
       const cr = el('button', 'fm-intro-link', lang === 'it' ? 'Crediti' : 'Credits'); cr.onclick = () => showCredits(lang); foot.appendChild(cr);
