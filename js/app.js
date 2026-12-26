@@ -1576,7 +1576,7 @@
         ['Dati e immagine del bene', '<a href="https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0900450836" target="_blank" rel="noopener">Catalogo generale dei Beni Culturali</a> – ICCD, Ministero della Cultura. Opera conservata presso l\'Accademia di Belle Arti di Firenze'],
         ['Documentazione e codice sorgente', '<a href="https://github.com/giuliavaccari-alt/DES-2027" target="_blank" rel="noopener">github.com/giuliavaccari-alt/DES-2027</a>'],
       ],
-      note: 'Attività, risorse digitali e restauro collegati al record di esempio sono dati dimostrativi di fantasia. © 2026 Giulia Vaccari – uso non commerciale.',
+      note: 'Attività, risorse digitali e restauro collegati al record di esempio sono dati dimostrativi di fantasia. © 2027 Giulia Vaccari – uso non commerciale.',
       close: 'Chiudi',
     },
     en: {
@@ -1590,7 +1590,7 @@
         ['Asset data and image', '<a href="https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0900450836" target="_blank" rel="noopener">Catalogo generale dei Beni Culturali</a> – ICCD, Italian Ministry of Culture. Artwork held by the Accademia di Belle Arti di Firenze'],
         ['Project documentation and source code', '<a href="https://github.com/giuliavaccari-alt/DES-2027" target="_blank" rel="noopener">github.com/giuliavaccari-alt/DES-2027</a>'],
       ],
-      note: 'The activities, digital resources and restoration linked to the sample record are fictitious demo data. © 2026 Giulia Vaccari – non-commercial use.',
+      note: 'The activities, digital resources and restoration linked to the sample record are fictitious demo data. © 2027 Giulia Vaccari – non-commercial use.',
       close: 'Close',
     },
   };

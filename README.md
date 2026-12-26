@@ -134,5 +134,5 @@ Nuovi oggetti, campi, liste valori e condizioni "nascondi oggetto" vengono ripre
 
 Attività, risorse digitali e restauro collegati al record di esempio sono dati dimostrativi di fantasia.
 
-© 2026 Giulia Vaccari – uso non commerciale. Nell'app i crediti sono in **≡ → Credits…** e nell'introduzione.
+© 2027 Giulia Vaccari – uso non commerciale. Nell'app i crediti sono in **≡ → Credits…** e nell'introduzione.
 
