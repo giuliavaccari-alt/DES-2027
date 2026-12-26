@@ -9,6 +9,7 @@ Versione web indipendente (HTML + CSS + JavaScript, senza server e senza dipende
 - Compare una breve **introduzione** (italiano / inglese) che spiega lo scopo della demo. Si può nascondere con *Non mostrare più all'avvio* e riaprire da **≡ → About this demo…**.
 - L'archivio contiene già il bene di esempio **HA-0001 – Lia** (calco in gesso, Accademia di Belle Arti di Firenze; dati, immagine e modello 3D dal Catalogo generale dei Beni Culturali e da Sketchfab) con due attività di fantasia (fotogrammetria e stampa 3D), due risorse digitali (modello master e modello per la stampa, derivato dal primo) e un restauro collegato ad attività e risorsa.
 - **≡ → Reset demo data…** sostituisce i dati presenti nel browser con il record di esempio originale.
+- Il pulsante **Evaluate** in alto a destra (e la voce *Evaluate the software…* del menu ≡, oltre al pulsante *Questionario* nell'introduzione) apre in una finestra il **questionario di valutazione** anonimo su Google Moduli: profilo, funzioni provate, System Usability Scale (SUS), valutazione del modello di documentazione e domande aperte. Le risposte vengono raccolte da Google Moduli, non dall'app. Per non dimenticarlo, l'app propone il questionario una volta per visita: quando il puntatore esce dalla pagina verso le schede o la chiusura del browser (dopo almeno 90 secondi di utilizzo), oppure dopo 6 minuti. Non compare se il questionario è già stato aperto nella visita, mentre si sta scrivendo in un campo, o se si è scelto *L'ho già compilato*. Link diretto: <https://docs.google.com/forms/d/e/1FAIpQLSfBW-ZiPrNFUfeYyQzrHET6bhqpgd4qOntDf2WuX0nmbzfSHA/viewform>
 
 Per usare esempi diversi: inserisci i record nell'app, esporta con **≡ → Export backup (JSON)** e copia l'oggetto `db.data` del file esportato al posto di `data` in `js/demo-data.js`.
 
@@ -110,3 +111,17 @@ cp gen/spec.js js/ && cp gen/theme-*.css gen/local.css css/
 ```
 
 Nuovi oggetti, campi, liste valori e condizioni "nascondi oggetto" vengono ripresi automaticamente. Eventuali nuovi script vanno aggiunti a mano in `js/app.js` (oggetto `SCRIPTS`).
+
+## Crediti
+
+- **Ideazione, ricerca e progettazione; struttura del database e prototipo FileMaker:** Giulia Vaccari
+- **Contesto:** Dottorato di Interesse Nazionale in Scienze del Patrimonio Culturale – curriculum *New Media per la Comunicazione e la Valorizzazione del Patrimonio Artistico*, 39° ciclo (dall'a.a. 2023/2024)
+- **Tutor:** Juri Ciani
+- **Modello 3D di "Lia":** Giulia Vaccari, Juri Ciani – licenza [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), ospitato su Sketchfab (solo visualizzazione)
+- **Dati e immagine del bene:** [Catalogo generale dei Beni Culturali](https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0900450836) – ICCD, Ministero della Cultura; opera conservata presso l'Accademia di Belle Arti di Firenze
+- **Versione web:** conversione in HTML e JavaScript del prototipo FileMaker realizzata con Claude (Anthropic), su progetto e indicazioni di Giulia Vaccari
+
+Attività, risorse digitali e restauro collegati al record di esempio sono dati dimostrativi di fantasia.
+
+© 2026 Giulia Vaccari – uso non commerciale. Nell'app i crediti sono in **≡ → Credits…** e nell'introduzione.
+

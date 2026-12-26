@@ -167,3 +167,37 @@ body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; background: r
 .fm-intro-foot label { font-size: 12px; color: #555; display: flex; align-items: center; gap: 4px; cursor: pointer; }
 .fm-intro-go { background: rgb(74,74,74); color: #fff; border: 0; border-radius: 4px; padding: 7px 22px; font: bold 13px Arial, sans-serif; cursor: pointer; }
 .fm-intro-go:hover { background: rgb(40,40,40); }
+
+/* ---------- credits ---------- */
+.fm-cred { display: grid; grid-template-columns: 190px 1fr; gap: 7px 14px; margin: 4px 0 12px; }
+.fm-cred dt { font-weight: bold; color: rgb(74,74,74); }
+.fm-cred dd { margin: 0; }
+.fm-cred a, .fm-intro-body a { color: rgb(36,86,191); }
+.fm-cred-note { font-size: 12px; color: #666; border-top: 1px solid #eee; padding-top: 8px; }
+.fm-intro-link { background: none; border: 0; padding: 0; font: 12px Arial, sans-serif; color: rgb(36,86,191); text-decoration: underline; cursor: pointer; }
+.fm-intro-foot label { margin-left: auto; margin-right: 6px; }
+@media (max-width: 560px) { .fm-cred { grid-template-columns: 1fr; } .fm-cred dd { margin-bottom: 6px; } }
+
+/* ---------- evaluation questionnaire ---------- */
+.fm-util { display: flex; align-items: center; gap: 8px; }
+.fm-util > button.fm-eval { width: auto; height: 20px; padding: 0 10px; border: 1px solid rgb(150,150,150); border-radius: 10px;
+  background: transparent; color: rgb(225,225,225); font: bold 11px Arial, Helvetica, sans-serif; letter-spacing: .3px; cursor: pointer; }
+.fm-util > button.fm-eval:hover { background: #fff; color: #000; border-color: #fff; }
+.fm-survey { width: 760px; height: calc(100vh - 40px); max-height: 960px; }
+.fm-survey .fm-intro-head { align-items: center; }
+.fm-survey-x { width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); cursor: pointer; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.fm-survey-x svg { width: 11px; height: 11px; stroke: #fff; stroke-width: 2.2; }
+.fm-survey-x:hover { background: rgba(255,255,255,.3); }
+.fm-survey-body { position: relative; flex: 1 1 auto; background: rgb(240,235,248); }
+.fm-survey-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.fm-survey-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #777; font: 13px Arial, sans-serif; }
+.fm-intro-sec { background: #fff; color: rgb(74,74,74); border: 1px solid rgb(74,74,74); border-radius: 4px; padding: 6px 16px; font: bold 13px Arial, sans-serif; cursor: pointer; }
+.fm-intro-sec:hover { background: rgb(235,235,235); }
+.fm-intro-foot a.fm-intro-link { font-size: 12px; }
+@media (max-width: 1250px) {
+  /* narrow windows: the pill would cover the layout's own top-bar buttons, so it floats at the bottom right instead */
+  .fm-util > button.fm-eval { position: fixed; right: 18px; bottom: 18px; height: 34px; padding: 0 18px; border-radius: 17px;
+    background: rgb(74,74,74); border: 0; color: #fff; font-size: 13px; box-shadow: 0 3px 12px rgba(0,0,0,.3); }
+  .fm-util > button.fm-eval:hover { background: rgb(30,30,30); color: #fff; }
+}
+.fm-remind { width: 480px; }

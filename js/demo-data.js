@@ -25,6 +25,7 @@ window.DES_DEMO = {
       'Tecnique': 'piece moulding',
       'Original artwork': 'Rachele, Tomb of Julius II, Basilica San Pietro in Vincoli, Rome',
       'Model 3D URL': 'https://sketchfab.com/models/3bd6f46634ed4a5981ecab8ebe71a9e9/embed?autostart=1&ui_infos=0&ui_controls=1',
+      '3D_model_Rights': '3D model: Giulia Vaccari, Juri Ciani – CC BY-NC 4.0',
       'ICCD_Image_URL': 'https://sigecweb.beniculturali.it/images/fullsize/ICCD1020444/ICCD11131817_HW000658.JPG',
       'ICCD_Image_Rights': 'Catalogo generale dei Beni Culturali – ICCD',
       'NOTE': 'Record dimostrativo. I dati del bene provengono dal Catalogo generale dei Beni Culturali; attività, risorse digitali e restauro collegati sono esempi di fantasia, per mostrare come funzionano i collegamenti. Puoi modificarlo o eliminarlo; con ≡ → Reset demo data lo ripristini.',

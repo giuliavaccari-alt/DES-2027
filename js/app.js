@@ -1243,6 +1243,74 @@
     downloadBlob('DES_2027-' + stamp() + '.xlsx', XLSXLite.write(Object.keys(IMPORT_TABLES).map(t => sheetFor(t, true))));
   }
 
+  /* ================================================================ evaluation questionnaire (Google Forms) */
+  const SURVEY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfBW-ZiPrNFUfeYyQzrHET6bhqpgd4qOntDf2WuX0nmbzfSHA/viewform';
+  function showSurvey() {
+    try { sessionStorage.setItem('DES_2027:surveyOpened', '1'); } catch (e) { }
+    const back = el('div', 'fm-dlg-back fm-intro-back'); const box = el('div', 'fm-intro fm-survey'); back.appendChild(box);
+    const close = () => { back.remove(); document.removeEventListener('keydown', key, true); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+    const head = el('div', 'fm-intro-head'); box.appendChild(head);
+    const ht = el('div'); ht.appendChild(el('div', 'fm-intro-title', 'Evaluation questionnaire')); ht.appendChild(el('div', 'fm-intro-sub', 'DES 2027 · about 8–10 minutes · anonymous')); head.appendChild(ht);
+    const x = el('button', 'fm-survey-x'); x.title = 'Close'; x.innerHTML = SVG_X; x.onclick = close; head.appendChild(x);
+    const frameWrap = el('div', 'fm-survey-body'); box.appendChild(frameWrap);
+    const loading = el('div', 'fm-survey-loading', 'Loading the questionnaire…'); frameWrap.appendChild(loading);
+    const f = el('iframe'); f.src = SURVEY_URL + '?embedded=true'; f.title = 'DES 2027 – Evaluation questionnaire';
+    f.onload = () => loading.remove(); frameWrap.appendChild(f);
+    const foot = el('div', 'fm-intro-foot'); box.appendChild(foot);
+    const ext = el('a', 'fm-intro-link', 'Open the questionnaire in a new tab'); ext.href = SURVEY_URL; ext.target = '_blank'; ext.rel = 'noopener'; foot.appendChild(ext);
+    const go = el('button', 'fm-intro-go', 'Close'); go.onclick = close; foot.appendChild(go);
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(back);
+  }
+
+  /* ---------------- questionnaire reminder: when the visitor is about to leave, or after a few minutes of use */
+  const SURVEY_STATE = 'DES_2027:survey';          // 'done' = never remind again
+  const REMIND = {
+    it: { title: 'Prima di andare…', body: 'Ci aiuti a valutare DES 2027? Il questionario è anonimo, in inglese, e richiede circa 8–10 minuti. Le tue risposte sono preziose per la ricerca.', go: 'Compila il questionario', later: 'Più tardi', done: 'L\'ho già compilato' },
+    en: { title: 'Before you go…', body: 'Would you help us evaluate DES 2027? The questionnaire is anonymous and takes about 8–10 minutes. Your answers are valuable for the research.', go: 'Fill in the questionnaire', later: 'Later', done: 'I have already filled it in' },
+  };
+  const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { } } };
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } } };
+  const PAGE_START = Date.now();
+  function canRemind() {
+    if (ls.get(SURVEY_STATE) === 'done' || ss.get('DES_2027:reminded') || ss.get('DES_2027:surveyOpened')) return false;
+    if (document.querySelector('.fm-dlg-back')) return false;                 // intro, credits, questionnaire or a dialog is open
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;       // never interrupt typing
+    return true;
+  }
+  function showReminder() {
+    if (!canRemind()) return;
+    ss.set('DES_2027:reminded', '1');
+    const t = REMIND[/^it\b/i.test(navigator.language || '') ? 'it' : 'en'];
+    const back = el('div', 'fm-dlg-back fm-intro-back'); const box = el('div', 'fm-intro fm-remind'); back.appendChild(box);
+    const close = () => { back.remove(); document.removeEventListener('keydown', key, true); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+    const head = el('div', 'fm-intro-head'); box.appendChild(head);
+    const ht = el('div'); ht.appendChild(el('div', 'fm-intro-title', t.title)); ht.appendChild(el('div', 'fm-intro-sub', 'DES 2027 · Evaluation questionnaire')); head.appendChild(ht);
+    const body = el('div', 'fm-intro-body'); box.appendChild(body); body.appendChild(el('p', null, t.body));
+    const foot = el('div', 'fm-intro-foot'); box.appendChild(foot);
+    const done = el('button', 'fm-intro-link', t.done); done.onclick = () => { ls.set(SURVEY_STATE, 'done'); close(); }; foot.appendChild(done);
+    const later = el('button', 'fm-intro-sec', t.later); later.onclick = close; later.style.marginLeft = 'auto'; foot.appendChild(later);
+    const go = el('button', 'fm-intro-go', t.go); go.onclick = () => { close(); showSurvey(); }; foot.appendChild(go);
+    document.addEventListener('keydown', key, true);
+    back.addEventListener('mousedown', e => { if (e.target === back) close(); });
+    document.body.appendChild(back);
+    setTimeout(() => go.focus(), 0);
+  }
+  function setupReminder() {
+    // 1) "exit intent": the pointer leaves the page towards the tabs / close button, after at least 90 seconds of use
+    document.addEventListener('mouseout', e => {
+      if (e.relatedTarget || e.clientY > 0) return;
+      if (Date.now() - PAGE_START < 90000) return;
+      showReminder();
+    });
+    // 2) after 6 minutes on the page (covers touch devices); retried later if the visitor is busy
+    const tick = () => { if (ls.get(SURVEY_STATE) === 'done' || ss.get('DES_2027:reminded') || ss.get('DES_2027:surveyOpened')) return; if (canRemind()) showReminder(); else setTimeout(tick, 30000); };
+    setTimeout(tick, 6 * 60000);
+  }
+
   /* ================================================================ demo data & intro */
   function loadDemo() {
     resetDB();
@@ -1259,9 +1327,10 @@
         ['Da dove iniziare', 'Trovi già un record compilato come esempio, <b>HA-0001 – Lia</b>, con due attività, due risorse digitali e un restauro collegati. Apri le schede correlate con <b>OPEN</b>, aggiungi nuovi elementi con <b>+</b>, prova la ricerca rapida e la <b>Advanced Research</b>.'],
         ['I tuoi dati restano sul tuo computer', 'Puoi creare, modificare ed eliminare record liberamente. Tutto ciò che inserisci viene salvato solo in questo browser, su questo dispositivo: non viene inviato a nessun server, non viene pubblicato e nessun altro visitatore può vederlo, così come tu non vedi i record degli altri.'],
         ['Un esempio, non un archivio', 'DES 2027 non è un database condiviso né un repository pubblico: è un ambiente di prova per capire come funziona il software. I dati del bene di esempio (Lia, calco in gesso dell\'Accademia di Belle Arti di Firenze) provengono dal Catalogo generale dei Beni Culturali; attività, risorse digitali e restauro collegati sono di fantasia.'],
+        ['La tua opinione', 'Dopo aver provato il software, ti chiediamo di compilare un breve <b>questionario di valutazione</b> anonimo (circa 8–10 minuti, in inglese): lo apri con il pulsante <b>Evaluate</b> in alto a destra o da qui sotto.'],
         ['', 'Dal menu <b>≡</b> in alto a destra puoi ripristinare il record di esempio (<i>Reset demo data</i>), salvare una copia dei tuoi dati e rivedere questa introduzione.'],
       ],
-      hide: 'Non mostrare più all\'avvio', start: 'Inizia',
+      hide: 'Non mostrare più all\'avvio', start: 'Inizia', survey: 'Questionario',
     },
     en: {
       title: 'Welcome to DES 2027', sub: 'Digital Heritage Documentation · demo version',
@@ -1270,11 +1339,67 @@
         ['Where to start', 'A sample record, <b>HA-0001 – Lia</b>, is already filled in, with two activities, two digital resources and one restoration linked to it. Open the related records with <b>OPEN</b>, add new items with <b>+</b>, and try the quick search and the <b>Advanced Research</b>.'],
         ['Your data stays on your computer', 'You can freely create, edit and delete records. Everything you enter is saved only in this browser, on this device: it is not sent to any server, it is not published and no other visitor can see it – just as you cannot see theirs.'],
         ['A demo, not an archive', 'DES 2027 is not a shared database or a public repository: it is a sandbox to understand how the software works. The sample asset (Lia, a plaster cast at the Accademia di Belle Arti di Firenze) comes from the Italian Catalogo generale dei Beni Culturali; the linked activities, digital resources and restoration are fictitious.'],
+        ['Your feedback', 'After trying the software, please fill in a short anonymous <b>evaluation questionnaire</b> (about 8–10 minutes): open it with the <b>Evaluate</b> button at the top right or from here below.'],
         ['', 'From the <b>≡</b> menu at the top right you can restore the sample record (<i>Reset demo data</i>), save a copy of your data and open this introduction again.'],
       ],
-      hide: 'Don\'t show this at startup', start: 'Get started',
+      hide: 'Don\'t show this at startup', start: 'Get started', survey: 'Questionnaire',
     },
   };
+  const CREDITS = {
+    it: {
+      title: 'Crediti', sub: 'DES 2027 · Digital Heritage Documentation',
+      rows: [
+        ['Ideazione, ricerca e progettazione', 'Giulia Vaccari'],
+        ['Struttura del database e prototipo FileMaker', 'Giulia Vaccari'],
+        ['Contesto', 'Dottorato di Interesse Nazionale in Scienze del Patrimonio Culturale – curriculum <i>New Media per la Comunicazione e la Valorizzazione del Patrimonio Artistico</i>, 39° ciclo (dall\'a.a. 2023/2024)'],
+        ['Tutor', 'Juri Ciani'],
+        ['Modello 3D di “Lia”', 'Giulia Vaccari, Juri Ciani – licenza <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, ospitato su Sketchfab (solo visualizzazione)'],
+        ['Dati e immagine del bene', '<a href="https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0900450836" target="_blank" rel="noopener">Catalogo generale dei Beni Culturali</a> – ICCD, Ministero della Cultura. Opera conservata presso l\'Accademia di Belle Arti di Firenze'],
+        ['Documentazione e codice sorgente', '<a href="https://github.com/giuliavaccari-alt/DES-2027" target="_blank" rel="noopener">github.com/giuliavaccari-alt/DES-2027</a>'],
+      ],
+      note: 'Attività, risorse digitali e restauro collegati al record di esempio sono dati dimostrativi di fantasia. © 2026 Giulia Vaccari – uso non commerciale.',
+      close: 'Chiudi',
+    },
+    en: {
+      title: 'Credits', sub: 'DES 2027 · Digital Heritage Documentation',
+      rows: [
+        ['Concept, research and design', 'Giulia Vaccari'],
+        ['Database structure and FileMaker prototype', 'Giulia Vaccari'],
+        ['Context', 'National PhD Programme in Heritage Science (Dottorato di Interesse Nazionale in Scienze del Patrimonio Culturale) – curriculum <i>New Media per la Comunicazione e la Valorizzazione del Patrimonio Artistico</i>, 39th cycle (from a.y. 2023/2024)'],
+        ['Tutor', 'Juri Ciani'],
+        ['3D model of “Lia”', 'Giulia Vaccari, Juri Ciani – licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, hosted on Sketchfab (view only)'],
+        ['Asset data and image', '<a href="https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0900450836" target="_blank" rel="noopener">Catalogo generale dei Beni Culturali</a> – ICCD, Italian Ministry of Culture. Artwork held by the Accademia di Belle Arti di Firenze'],
+        ['Project documentation and source code', '<a href="https://github.com/giuliavaccari-alt/DES-2027" target="_blank" rel="noopener">github.com/giuliavaccari-alt/DES-2027</a>'],
+      ],
+      note: 'The activities, digital resources and restoration linked to the sample record are fictitious demo data. © 2026 Giulia Vaccari – non-commercial use.',
+      close: 'Close',
+    },
+  };
+  function showCredits(lang) {
+    lang = lang || (/^it\b/i.test(navigator.language || '') ? 'it' : 'en');
+    const back = el('div', 'fm-dlg-back fm-intro-back'); const box = el('div', 'fm-intro fm-credits'); back.appendChild(box);
+    const close = () => { back.remove(); document.removeEventListener('keydown', key, true); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+    const draw = () => {
+      const t = CREDITS[lang]; box.innerHTML = '';
+      const head = el('div', 'fm-intro-head'); box.appendChild(head);
+      const ht = el('div'); ht.appendChild(el('div', 'fm-intro-title', t.title)); ht.appendChild(el('div', 'fm-intro-sub', t.sub)); head.appendChild(ht);
+      const sw = el('div', 'fm-intro-lang');
+      ['it', 'en'].forEach(l => { const b = el('button', l === lang ? 'on' : null, l.toUpperCase()); b.onclick = () => { lang = l; draw(); }; sw.appendChild(b); });
+      head.appendChild(sw);
+      const body = el('div', 'fm-intro-body'); box.appendChild(body);
+      const dl = el('dl', 'fm-cred'); body.appendChild(dl);
+      t.rows.forEach(([k, v]) => { dl.appendChild(el('dt', null, k)); const dd = el('dd'); dd.innerHTML = v; dl.appendChild(dd); });
+      const n = el('p', 'fm-cred-note'); n.textContent = t.note; body.appendChild(n);
+      const foot = el('div', 'fm-intro-foot'); box.appendChild(foot);
+      foot.appendChild(el('span'));
+      const go = el('button', 'fm-intro-go', t.close); go.onclick = close; foot.appendChild(go);
+      setTimeout(() => go.focus(), 0);
+    };
+    document.addEventListener('keydown', key, true);
+    back.addEventListener('mousedown', e => { if (e.target === back) close(); });
+    draw(); document.body.appendChild(back);
+  }
   function showIntro() {
     let lang = /^it\b/i.test(navigator.language || '') ? 'it' : 'en';
     const back = el('div', 'fm-dlg-back fm-intro-back'); const box = el('div', 'fm-intro'); back.appendChild(box);
@@ -1288,14 +1413,17 @@
       const body = el('div', 'fm-intro-body'); box.appendChild(body);
       t.body.forEach(([h, p]) => { if (h) body.appendChild(el('h4', null, h)); const para = el('p'); para.innerHTML = p; body.appendChild(para); });
       const foot = el('div', 'fm-intro-foot'); box.appendChild(foot);
+      const cr = el('button', 'fm-intro-link', lang === 'it' ? 'Crediti' : 'Credits'); cr.onclick = () => showCredits(lang); foot.appendChild(cr);
       const lab = el('label'); const cb = el('input'); cb.type = 'checkbox';
       try { cb.checked = localStorage.getItem(INTRO_KEY) === '1'; } catch (e) { }
       lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + t.hide)); foot.appendChild(lab);
+      const sv = el('button', 'fm-intro-sec', t.survey); foot.appendChild(sv);
       const go = el('button', 'fm-intro-go', t.start); foot.appendChild(go);
+      sv.onclick = () => { try { localStorage.setItem(INTRO_KEY, cb.checked ? '1' : '0'); } catch (e) { } back.remove(); document.removeEventListener('keydown', key, true); showSurvey(); };
       go.onclick = () => { try { localStorage.setItem(INTRO_KEY, cb.checked ? '1' : '0'); } catch (e) { } back.remove(); document.removeEventListener('keydown', key, true); };
       setTimeout(() => go.focus(), 0);
     };
-    const key = e => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); const g = box.querySelector('.fm-intro-go'); g && g.click(); } };
+    const key = e => { if (document.querySelector('.fm-credits')) return; if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); const g = box.querySelector('.fm-intro-go'); g && g.click(); } };
     document.addEventListener('keydown', key, true);
     draw(); document.body.appendChild(back);
   }
@@ -1314,10 +1442,13 @@
   function stamp() { const d = new Date(); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()); }
   function buildUtilMenu() {
     const u = el('div', 'fm-util');
+    const ev = el('button', 'fm-eval', 'Evaluate'); ev.title = 'Evaluation questionnaire'; ev.onclick = e => { e.stopPropagation(); u.classList.remove('open'); showSurvey(); }; u.appendChild(ev);
     const b = el('button'); b.title = 'Data'; b.innerHTML = '<svg viewBox="0 0 18 16"><rect y="1" width="18" height="2"/><rect y="7" width="18" height="2"/><rect y="13" width="18" height="2"/></svg>';
     const m = el('div', 'menu'); u.appendChild(b); u.appendChild(m);
     const item = (t, fn) => { const d = el('div', null, t); d.onclick = () => { u.classList.remove('open'); fn(); }; m.appendChild(d); };
     item('About this demo…', showIntro);
+    item('Credits…', () => showCredits());
+    item('Evaluate the software…', showSurvey);
     item('Reset demo data…', async () => {
       const ch = await dialog('Reset demo data', 'Restore the sample record HA-0001?\n\nAll records stored in this browser will be replaced by the demo data. Export a backup first if you want to keep them.', ['Cancel', 'Reset']);
       if (ch !== 2) return; loadDemo(); await idbPut('db', DB); restart(); toast('Demo data restored');
@@ -1381,7 +1512,8 @@
     buildUtilMenu();
     restart();
     if (!introHidden()) showIntro();
+    setupReminder();
   }
-  window.DES = { DB, S, WINS, runImport, templateColumns, mapHeader, relatedRecs, performFind, quickFind, newRecord, runScript, valueList };
+  window.DES = { showReminder, DB, S, WINS, runImport, templateColumns, mapHeader, relatedRecs, performFind, quickFind, newRecord, runScript, valueList };
   boot();
 })();
