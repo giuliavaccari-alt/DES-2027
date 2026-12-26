@@ -505,6 +505,8 @@
       if (!this.snap || this.snap.rec !== cur) this.takeSnap(false);
       const ctx = this.mode === 'find' ? { to: L.to, rec: null, win: this, req: this.requests[this.reqIndex] } : this.ctx(cur);
       const isList = LIST_LAYOUTS.has(this.layout) && this.mode === 'browse';
+      this.flow = PHONE();
+      root.classList.toggle('is-flow', this.flow);
       let height = 0;
       for (const part of L.parts) {
         if (isList && part.kind === 4) {
@@ -514,7 +516,8 @@
             row.style.height = part.size + 'px';
             const rctx = this.ctx(rec); rctx.rowIndex = i;
             row.addEventListener('mousedown', () => { if (this.index !== i) { this.index = i; band.querySelectorAll('.fm-listrow').forEach((r, j) => r.classList.toggle('active', j === i)); } });
-            this.renderObjs(part.objs, row, rctx, part.abs, this.binds);
+            if (this.flow) { row.style.height = 'auto'; row.appendChild(this.flowObjs(this.listObjs(L, part), rctx, this.binds, part, L.width)); }
+            else this.renderObjs(part.objs, row, rctx, part.abs, this.binds);
             band.appendChild(row);
           });
           continue;
@@ -523,11 +526,18 @@
         pe.style.height = part.size + 'px';
         if (part.kind === 4 && !isList) pe.style.minHeight = part.size + 'px';
         page.appendChild(pe);
-        this.renderObjs(part.objs, pe, ctx, part.abs, this.binds, part);
+        if (this.flow) {
+          // phone: header texts of a list are column titles, not needed; empty bands shrink
+          const objs = isList && part.kind !== 4 ? part.objs.filter(o => o.t !== 'text') : part.objs;
+          pe.style.minHeight = part.kind === 12 ? part.size + 'px' : '0';
+          pe.style.height = objs.length ? 'auto' : (part.kind === 12 ? part.size + 'px' : '0');
+          if (objs.length) pe.appendChild(this.flowObjs(objs, ctx, this.binds, part, L.width));
+        } else this.renderObjs(part.objs, pe, ctx, part.abs, this.binds, part);
         height += part.size;
       }
       // body background fills the remainder of the window
-      page.style.minWidth = L.width + 'px';
+      markBars(page);
+      page.style.minWidth = this.flow ? '' : L.width + 'px';
       this.page = page; this.fit();
       if (this.mode === 'find') this.renderReqBar(page);
       this.refresh();
@@ -578,7 +588,7 @@
           if (o.label) e.appendChild(el('span', 'fm-tx', o.label));
           if (o.t === 'popover') {
             e.addEventListener('click', ev => { ev.stopPropagation(); win.togglePopover(o, e); });
-            if (this.popover === o.id) setTimeout(() => this.openPanel(o, e, ctx, part, dy), 0);
+            if (this.popover === o.id && !this.flow) setTimeout(() => this.openPanel(o, e, ctx, part, dy), 0);
           } else if (o.script || o.step) {
             e.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); runAction(o, win, ctx); });
           }
@@ -586,7 +596,8 @@
         }
         case 'group': {
           e = el('div', cls);
-          this.renderObjs(o.kids || [], e, ctx, 0, binds);
+          if (this.flow) e.appendChild(this.flowObjs(o.kids || [], ctx, binds, part, o.b[3]));
+          else this.renderObjs(o.kids || [], e, ctx, 0, binds);
           break;
         }
         case 'portal': e = this.mkPortal(o, ctx, cls, binds); break;
@@ -704,6 +715,164 @@
       }
       return e;
     }
+    /* ---------------- phone layout: the FileMaker layout re-flowed into one column ---------------- */
+    // Objects keep their own look (theme + local styles); only their placement changes:
+    // label + field pairs are stacked, two-column areas are read column by column,
+    // buttons on the same line stay side by side, portals become lists.
+    // phone list: each value gets the column title from the header as its label
+    listObjs(L, part) {
+      if (part._flowObjs) return part._flowObjs;
+      const heads = [].concat(...L.parts.filter(p => p.kind !== 4).map(p => p.objs.filter(o => o.t === 'text' && (o.text || '').trim())));
+      const out = part.objs.slice();
+      for (const f of part.objs) {
+        if (!['edit', 'popup'].includes(f.t)) continue;
+        const h = heads.find(h => { const c = h.b[1] + h.b[3] / 2; return c >= f.b[1] - 4 && c <= f.b[1] + f.b[3] + 4; });
+        if (h) out.push(Object.assign({}, h, { id: h.id, b: [f.b[0] - 18, f.b[1], 16, f.b[3]], hide: null }));
+      }
+      return (part._flowObjs = out);
+    }
+    flowObjs(objs, ctx, binds, part, W) {
+      const col = el('div', 'fm-flowcol');
+      const FIELD = new Set(['edit', 'popup', 'checkbox', 'container', 'webviewer']);
+      const items = objs.map(o => ({ o, t: o.b[0], l: o.b[1], b: o.b[0] + o.b[2], r: o.b[1] + o.b[3], over: [] }));
+      const area = i => (i.b - i.t) * (i.r - i.l);
+      // 1. overlays: an object drawn inside another one (the "+" on a section bar)
+      for (const a of items) {
+        if (!['button', 'popover'].includes(a.o.t) || a.o.b[3] > 60 || a.o.b[2] > 40) continue;
+        let host = null;
+        for (const h of items) {
+          if (h === a || !['text', 'group'].includes(h.o.t)) continue;
+          if (a.t >= h.t - 2 && a.b <= h.b + 2 && a.l >= h.l - 2 && a.r <= h.r + 2 && area(h) > area(a) * 1.5 && (!host || area(h) < area(host))) host = h;
+        }
+        if (host) { a.host = host; host.over.push(a); }
+      }
+      const free = items.filter(i => !i.host);
+      // 2. label + field pairs (label on the left on the same line, or just above)
+      const used = new Set(); const pairs = new Map();
+      const labels = free.filter(i => i.o.t === 'text' && (i.b - i.t) <= 34 && !i.over.length && !/\{\{/.test(i.o.text || ''));
+      const fieldsList = free.filter(i => FIELD.has(i.o.t));
+      // first pass: labels on the left, on the same line (the usual FileMaker form)
+      for (const f of fieldsList) {
+        const fc = Math.min(f.t + 11, (f.t + f.b) / 2);
+        let best = null;
+        for (const lb of labels) {
+          if (used.has(lb)) continue;
+          const lc = (lb.t + lb.b) / 2, gap = f.l - lb.r;
+          if (Math.abs(lc - fc) < 10 && gap >= -6 && gap < 200 && (!best || gap < best.gap)) best = { lb, gap };
+        }
+        if (best) { used.add(best.lb); pairs.set(f, best.lb); }
+      }
+      // second pass: labels just above a field that still has none
+      for (const f of fieldsList) {
+        if (pairs.has(f) || f.o.t === 'webviewer') continue;
+        let best = null;
+        for (const lb of labels) {
+          if (used.has(lb)) continue;
+          const gap = f.t - lb.b;
+          if (gap >= -2 && gap < 9 && Math.abs(lb.l - f.l) < 24 && (!best || gap < best.gap)) best = { lb, gap };
+        }
+        if (best) { used.add(best.lb); pairs.set(f, best.lb); }
+      }
+      const units = free.filter(i => !used.has(i)).map(i => {
+        const lb = pairs.get(i);
+        return { main: i, label: lb || null, t: Math.min(i.t, lb ? lb.t : i.t), l: Math.min(i.l, lb ? lb.l : i.l), b: Math.max(i.b, lb ? lb.b : i.b), r: Math.max(i.r, lb ? lb.r : i.r) };
+      });
+      // 3. reading order: full-width objects split the layout into bands, gutters split bands into columns
+      const order = (us, width) => {
+        if (us.length <= 1) return us;
+        const wide = u => (u.r - u.l) > 0.7 * width;
+        const sorted = us.slice().sort((a, b) => a.t - b.t || a.l - b.l);
+        const out = []; let band = [];
+        const flush = () => { if (band.length) { out.push(...splitCols(band)); band = []; } };
+        for (const u of sorted) { if (wide(u)) { flush(); out.push(u); } else band.push(u); }
+        flush(); return out;
+      };
+      const splitCols = band => {
+        const iv = band.map(u => [u.l, u.r]).sort((a, b) => a[0] - b[0]); const merged = [];
+        for (const [a, b] of iv) { if (merged.length && a <= merged[merged.length - 1][1] + 4) merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], b); else merged.push([a, b]); }
+        if (merged.length <= 1) return band.slice().sort((a, b) => (Math.abs(a.t - b.t) < 8 ? a.l - b.l : a.t - b.t));
+        // a "column" made only of one-line items next to each other (a toolbar) is kept in line order
+        const cols = merged.map(([a, b]) => band.filter(u => u.l >= a - 0.5 && u.r <= b + 0.5));
+        const sameRow = cols.every(c => c.length === 1) && band.every(u => Math.abs(u.t - band[0].t) < 12);
+        if (sameRow) return band.slice().sort((a, b) => a.l - b.l);
+        return [].concat(...cols.map((c, k) => order(c, merged[k][1] - merged[k][0])));
+      };
+      let ordered = order(units, W);
+      // small buttons drawn just beside a portal (its "+") follow that portal
+      const portals = ordered.filter(u => u.main.o.t === 'portal');
+      const att = new Map();
+      for (const u of ordered) {
+        const o = u.main.o; if (u.label || !['button', 'popover'].includes(o.t) || o.b[3] > 44) continue;
+        const pt = portals.find(p => u.l >= p.r - 44 && u.l <= p.r + 60 && u.t >= p.t - 4 && u.t <= p.b);
+        if (pt) { if (!att.has(pt)) att.set(pt, []); att.get(pt).push(u); }
+      }
+      if (att.size) {
+        const moved = new Set([].concat(...att.values()));
+        ordered = [].concat(...ordered.filter(u => !moved.has(u)).map(u => att.has(u) ? [u, ...att.get(u).map(b => Object.assign(b, { t: u.b + 1000 }))] : [u]));
+      }
+      // 4. build the column: items on the same line (buttons, codes in a portal row) stay side by side
+      const isInline = u => !u.label && u.main.o.t !== 'portal' && u.main.o.t !== 'group' && u.main.o.t !== 'webviewer' && (u.r - u.l) < 0.5 * W && !(u.main.o.t === 'text' && u.main.over.length);
+      const syncs = []; const after = [];
+      const build = (it, inline) => {
+        const o = it.o; const e = this.renderObj(o, ctx, binds, part, 0); if (!e) return null;
+        e.classList.add('fm-fl', 'fm-fl-' + o.t);
+        const h = o.b[2], w = o.b[3];
+        if (inline) e.style.width = Math.min(w, W) + 'px'; else e.style.width = '100%';
+        if (o.t === 'edit') e.style.height = (h >= 30 ? Math.max(h, 64) : 36) + 'px';
+        else if (o.t === 'popup') e.style.height = '36px';
+        else if (o.t === 'button' || o.t === 'popover') { e.style.height = Math.max(h, 32) + 'px'; if (!inline) e.style.width = Math.min(w, W) + 'px'; }
+        else if (o.t === 'checkbox') { e.style.height = 'auto'; e.style.minHeight = Math.max(h, 22) + 'px'; if (w < 60) e.style.width = Math.max(w, 20) + 'px'; }
+        else if (o.t === 'text') { e.style.height = 'auto'; e.style.minHeight = (h <= 40 ? h : 0) + 'px'; }
+        else if (o.t === 'webviewer') { e.style.height = 'auto'; e.style.aspectRatio = w + ' / ' + h; e.style.maxHeight = '62vh'; }
+        else if (o.t === 'container') e.style.height = Math.max(Math.min(h, 360), 120) + 'px';
+        else { e.style.height = 'auto'; }
+        if (o.t === 'popover' && this.popover === o.id) after.push(o);
+        if (!it.over.length) return e;
+        const host = el('div', 'fm-flhost'); host.appendChild(e);
+        for (const ov of it.over) {
+          const oe = this.renderObj(ov.o, ctx, binds, part, 0); if (!oe) continue;
+          oe.style.top = (ov.t - it.t) + 'px'; oe.style.width = ov.o.b[3] + 'px'; oe.style.height = ov.o.b[2] + 'px';
+          if ((ov.l + ov.r) / 2 > (it.l + it.r) / 2) oe.style.right = (it.r - ov.r) + 'px'; else oe.style.left = (ov.l - it.l) + 'px';
+          host.appendChild(oe);
+        }
+        e.style.minHeight = it.o.b[2] + 'px';
+        return host;
+      };
+      let row = null, rowTop = null;
+      const flushAfter = () => {
+        for (const o of after.splice(0)) {
+          const p = o.panel; const pe = el('div', 'fm-obj fm-popover-panel fm-popover fm-flpanel o_' + p.id);
+          pe.appendChild(this.flowObjs(p.kids, ctx, binds, null, p.b[3])); col.appendChild(pe);
+        }
+      };
+      for (const u of ordered) {
+        const inl = isInline(u);
+        if (!(inl && row && Math.abs(u.t - rowTop) < 12)) { row = null; flushAfter(); }
+        const node = build(u.main, inl); if (!node) continue;
+        const mainEl = node.classList.contains('fm-flhost') ? node.firstChild : node;
+        let unitEl;
+        if (u.label) {
+          unitEl = el('div', 'fm-flpair');
+          const le = this.renderObj(u.label.o, ctx, binds, part, 0);
+          if (le) { le.classList.add('fm-fl', 'fm-fllabel'); le.style.height = 'auto'; le.style.width = '100%'; unitEl.appendChild(le); }
+          unitEl.appendChild(node);
+        } else unitEl = node;
+        if (inl) {
+          if (!row) { row = el('div', 'fm-flrow'); rowTop = u.t; col.appendChild(row); }
+          row.appendChild(unitEl);
+        } else { col.appendChild(unitEl); }
+        if (unitEl !== mainEl) syncs.push([unitEl, mainEl]);
+      }
+      flushAfter();
+      // a field left alone on its line takes the whole width
+      col.querySelectorAll(':scope > .fm-flrow').forEach(r => { if (r.children.length === 1 && /fm-fl-(edit|popup|container)/.test(r.firstChild.className)) r.firstChild.style.width = '100%'; });
+      // a pair or a host disappears with its field (FileMaker "hide object when")
+      binds.push({ update: () => {
+        syncs.forEach(([u, m]) => u.classList.toggle('is-hidden', m.classList.contains('is-hidden')));
+        col.querySelectorAll(':scope > .fm-flrow').forEach(r => r.classList.toggle('is-hidden', [...r.children].every(c => c.classList.contains('is-hidden'))));
+      } });
+      return col;
+    }
     mkPortal(o, ctx, cls, binds) {
       const e = el('div', cls); const inner = el('div', 'fm-contents'); e.appendChild(inner);
       const rowH = o.b[2] / (o.rows || 1);
@@ -718,14 +887,16 @@
           rows.forEach((rec, i) => {
             const row = el('div', 'fm-row'); row.style.height = rowH + 'px';
             const rctx = rec ? { to: o.to, rec, win: this, parent: ctx } : { to: o.to, rec: null, win: this, parent: ctx, creating: true, req: ctx.req };
-            if (!rec && this.mode === 'browse') {
-              // empty "creation" row: typing creates a related record
-              this.renderObjs(o.kids || [], row, makeCreationCtx(ctx, o.to, rctx), 0, rowBinds);
-            } else this.renderObjs(o.kids || [], row, rctx, 0, rowBinds);
+            const c2 = !rec && this.mode === 'browse' ? makeCreationCtx(ctx, o.to, rctx) : rctx;   // empty "creation" row: typing creates a related record
+            if (this.flow) {
+              if (!rec && this.mode === 'browse' && !(o.kids || []).some(k => k.f && this.canEdit(k, c2))) return;   // nothing to type there
+              row.style.height = 'auto'; row.appendChild(this.flowObjs(o.kids || [], c2, rowBinds, null, o.b[3]));
+            } else this.renderObjs(o.kids || [], row, c2, 0, rowBinds);
             inner.appendChild(row);
           });
           // FileMaker draws every visible portal row, even when it has no record
-          for (let i = rows.length; i < (o.rows || 1); i++) { const r = el('div', 'fm-row'); r.style.height = rowH + 'px'; inner.appendChild(r); }
+          if (!this.flow) for (let i = rows.length; i < (o.rows || 1); i++) { const r = el('div', 'fm-row'); r.style.height = rowH + 'px'; inner.appendChild(r); }
+          if (this.flow && !inner.children.length) inner.appendChild(el('div', 'fm-row fm-flempty', '—'));
           inner.style.overflowY = rows.length > (o.rows || 1) ? 'auto' : 'hidden';
         }
         rowBinds.forEach(b => b.update());
@@ -752,6 +923,7 @@
     renderReqBar(page) {
       if (this.requests.length <= 1 && !(this.requests[0] && this.requests[0].omit)) return;
       const bar = el('div', 'fm-reqbar'); bar.style.top = '160px'; bar.style.left = '652px';
+      if (this.flow) { bar.style.position = 'relative'; bar.style.top = bar.style.left = 'auto'; bar.style.margin = '8px 12px'; }
       const prev = el('button', null, '‹'); const next = el('button', null, '›');
       prev.onclick = () => { if (this.reqIndex > 0) { this.reqIndex--; this.render(); } };
       next.onclick = () => { if (this.reqIndex < this.requests.length - 1) { this.reqIndex++; this.render(); } };
@@ -762,7 +934,7 @@
       const del = el('button', null, '−'); del.title = 'Delete request';
       del.onclick = () => { this.requests.splice(this.reqIndex, 1); if (!this.requests.length) this.requests.push({ c: {}, omit: false }); this.reqIndex = Math.min(this.reqIndex, this.requests.length - 1); this.render(); };
       bar.appendChild(del);
-      page.appendChild(bar);
+      if (this.flow && page.children[1]) page.insertBefore(bar, page.children[1]); else page.appendChild(bar);
     }
     refresh() { (this.binds || []).forEach(b => b.update()); }
     // Phones and tablets: scale the FileMaker layout to the screen width (pinch-zoom still works);
@@ -770,14 +942,28 @@
     fit() {
       if (!this.page) return;
       const avail = this.root.clientWidth, need = this.L.width + 12;
-      const z = FIT_SCREEN() && avail > 0 && avail < need ? Math.max(0.2, avail / need) : 1;
+      const z = !this.flow && FIT_SCREEN() && avail > 0 && avail < need ? Math.max(0.2, avail / need) : 1;
       this.page.style.zoom = z === 1 ? '' : String(z);
       this.root.classList.toggle('is-fitted', z !== 1);
     }
   }
+  // section bars (light text on a dark band): text centred on the band, as in FileMaker
+  function markBars(root) {
+    root.querySelectorAll('.fm-text_box').forEach(e => {
+      if (e.classList.contains('fm-bar')) return;
+      const tx = e.querySelector('.fm-tx'); if (!tx || !tx.textContent.trim() || tx.textContent.includes('\n')) return;
+      let cs = getComputedStyle(e), m = cs.backgroundColor.match(/[\d.]+/g); if (!m) return;
+      if (m.length > 3 && +m[3] < 0.5 && e.closest('.fm-part')) { m = getComputedStyle(e.closest('.fm-part')).backgroundColor.match(/[\d.]+/g); if (!m) return; }
+      const [r, g, b, a = 1] = m.map(Number); const c = getComputedStyle(tx).color.match(/[\d.]+/g).map(Number);
+      if (a < 0.5 || (r + g + b) / 3 > 160 || (c[0] + c[1] + c[2]) / 3 < 190) return;
+      if (e.offsetHeight > 40) return;
+      e.classList.add('fm-bar');
+    });
+  }
   const FIT_SCREEN = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
+  const PHONE = () => window.innerWidth < 760;          // phones: one-column layout
   let fitTimer = null;
-  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => WINS.forEach(w => w.fit()), 120); });
+  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => WINS.forEach(w => { if (w.flow !== PHONE()) w.render(); else w.fit(); }), 150); });
   function makeCreationCtx(parentCtx, to, holder) {
     // context for the empty last portal row: reading gives '', writing creates the related record
     const c = { to, win: parentCtx.win, parent: parentCtx, creating: true };
@@ -1340,8 +1526,9 @@
         ['Da dove iniziare', 'Trovi già un record compilato come esempio, <b>HA-0001 – Lia</b>, con due attività, due risorse digitali e un restauro collegati. Apri le schede correlate con <b>OPEN</b>, aggiungi nuovi elementi con <b>+</b>, prova la ricerca rapida e la <b>Advanced Research</b>.'],
         ['I tuoi dati restano sul tuo computer', 'Puoi creare, modificare ed eliminare record liberamente. Tutto ciò che inserisci viene salvato solo in questo browser, su questo dispositivo: non viene inviato a nessun server, non viene pubblicato e nessun altro visitatore può vederlo, così come tu non vedi i record degli altri.'],
         ['Un esempio, non un archivio', 'DES 2027 non è un database condiviso né un repository pubblico: è un ambiente di prova per capire come funziona il software. I dati del bene di esempio (Lia, calco in gesso dell\'Accademia di Belle Arti di Firenze) provengono dal Catalogo generale dei Beni Culturali; attività, risorse digitali e restauro collegati sono di fantasia.'],
-        ['La tua opinione', 'Dopo aver provato il software, ti chiediamo di compilare un breve <b>questionario di valutazione</b> anonimo (circa 8–10 minuti, in inglese): lo apri con il pulsante <b>Evaluate</b> in alto a destra o da qui sotto.'],
-        ['', 'Dal menu <b>≡</b> in alto a destra puoi ripristinare il record di esempio (<i>Reset demo data</i>), salvare una copia dei tuoi dati e rivedere questa introduzione.'],
+        ['Meglio da computer', 'La demo è pensata per uno schermo ampio, come la scheda FileMaker da cui nasce. Dal telefono puoi consultarla e provarla in una versione semplificata su una colonna, ma per un\'esperienza completa ti consigliamo di aprirla da un <b>computer</b>.'],
+        ['La tua opinione', 'Dopo aver provato il software, ti chiediamo di compilare un breve <b>questionario di valutazione</b> anonimo (circa 8–10 minuti, in inglese): lo apri con il pulsante <b>Evaluate</b> o da qui sotto.'],
+        ['', 'Dal menu <b>≡</b> puoi ripristinare il record di esempio (<i>Reset demo data</i>), salvare una copia dei tuoi dati e rivedere questa introduzione.'],
       ],
       hide: 'Non mostrare più all\'avvio', start: 'Inizia', survey: 'Questionario',
     },
@@ -1352,8 +1539,9 @@
         ['Where to start', 'A sample record, <b>HA-0001 – Lia</b>, is already filled in, with two activities, two digital resources and one restoration linked to it. Open the related records with <b>OPEN</b>, add new items with <b>+</b>, and try the quick search and the <b>Advanced Research</b>.'],
         ['Your data stays on your computer', 'You can freely create, edit and delete records. Everything you enter is saved only in this browser, on this device: it is not sent to any server, it is not published and no other visitor can see it – just as you cannot see theirs.'],
         ['A demo, not an archive', 'DES 2027 is not a shared database or a public repository: it is a sandbox to understand how the software works. The sample asset (Lia, a plaster cast at the Accademia di Belle Arti di Firenze) comes from the Italian Catalogo generale dei Beni Culturali; the linked activities, digital resources and restoration are fictitious.'],
-        ['Your feedback', 'After trying the software, please fill in a short anonymous <b>evaluation questionnaire</b> (about 8–10 minutes): open it with the <b>Evaluate</b> button at the top right or from here below.'],
-        ['', 'From the <b>≡</b> menu at the top right you can restore the sample record (<i>Reset demo data</i>), save a copy of your data and open this introduction again.'],
+        ['Best on a computer', 'The demo is designed for a large screen, like the FileMaker layout it comes from. On a phone you can browse and try it in a simplified one-column view, but for the full experience we recommend opening it on a <b>computer</b>.'],
+        ['Your feedback', 'After trying the software, please fill in a short anonymous <b>evaluation questionnaire</b> (about 8–10 minutes): open it with the <b>Evaluate</b> button or from here below.'],
+        ['', 'From the <b>≡</b> menu you can restore the sample record (<i>Reset demo data</i>), save a copy of your data and open this introduction again.'],
       ],
       hide: 'Don\'t show this at startup', start: 'Get started', survey: 'Questionnaire',
     },

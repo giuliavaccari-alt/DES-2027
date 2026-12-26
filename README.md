@@ -50,9 +50,12 @@ Esporta un backup regolarmente: se si cancellano i dati di navigazione del brows
 
 ## Telefono, tablet e browser
 
-L'app funziona con i browser aggiornati (Safari, Chrome, Firefox, Edge) su Mac, Windows, iPhone, iPad e Android.
+L'app funziona con i browser aggiornati (Safari, Chrome, Firefox, Edge) su Mac, Windows, iPhone, iPad e Android. **Si consiglia di usare la demo da computer**: è pensata per uno schermo ampio, come la scheda FileMaker originale (anche l'introduzione lo ricorda).
 
-- Su telefoni e tablet la scheda viene ridotta automaticamente alla larghezza dello schermo; si ingrandisce con due dita come una normale pagina web. Il menu ≡ e il pulsante **Evaluate** si spostano in basso a destra.
+- Sul **computer** le schede sono identiche a quelle di FileMaker.
+- Sul **telefono** (schermi larghi meno di 760 px) le schede si dispongono su **una colonna**: etichetta sopra il campo, stessi colori e stili, sezioni lette nell'ordine della scheda, portali come elenchi e schede correlate a tutto schermo. È una versione semplificata per consultare e provare la demo.
+- Sul **tablet** la scheda completa viene ridotta alla larghezza dello schermo e si ingrandisce con due dita.
+- Su schermi stretti e touch il menu ≡ e il pulsante **Evaluate** si spostano in basso a destra.
 - I dati restano **nel browser del dispositivo** su cui vengono creati: aprendo il sito prima dal telefono e poi dal computer, sul computer si ritrova il record di esempio, non i record inseriti dal telefono.
 - Safari (iPhone, iPad e Mac) può cancellare i dati salvati da un sito dopo circa 7 giorni senza visite: al ritorno il visitatore ritrova il record di esempio.
 
