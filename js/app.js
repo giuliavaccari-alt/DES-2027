@@ -528,6 +528,7 @@
       }
       // body background fills the remainder of the window
       page.style.minWidth = L.width + 'px';
+      this.page = page; this.fit();
       if (this.mode === 'find') this.renderReqBar(page);
       this.refresh();
       root.scrollTop = keepScroll;
@@ -764,7 +765,19 @@
       page.appendChild(bar);
     }
     refresh() { (this.binds || []).forEach(b => b.update()); }
+    // Phones and tablets: scale the FileMaker layout to the screen width (pinch-zoom still works);
+    // desktop browsers keep the layout at 100% like FileMaker.
+    fit() {
+      if (!this.page) return;
+      const avail = this.root.clientWidth, need = this.L.width + 12;
+      const z = FIT_SCREEN() && avail > 0 && avail < need ? Math.max(0.2, avail / need) : 1;
+      this.page.style.zoom = z === 1 ? '' : String(z);
+      this.root.classList.toggle('is-fitted', z !== 1);
+    }
   }
+  const FIT_SCREEN = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
+  let fitTimer = null;
+  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => WINS.forEach(w => w.fit()), 120); });
   function makeCreationCtx(parentCtx, to, holder) {
     // context for the empty last portal row: reading gives '', writing creates the related record
     const c = { to, win: parentCtx.win, parent: parentCtx, creating: true };

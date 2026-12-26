@@ -48,6 +48,14 @@ Il menu **≡** in alto a destra (sulla barra nera) permette di:
 
 Esporta un backup regolarmente: se si cancellano i dati di navigazione del browser, l'archivio locale viene perso.
 
+## Telefono, tablet e browser
+
+L'app funziona con i browser aggiornati (Safari, Chrome, Firefox, Edge) su Mac, Windows, iPhone, iPad e Android.
+
+- Su telefoni e tablet la scheda viene ridotta automaticamente alla larghezza dello schermo; si ingrandisce con due dita come una normale pagina web. Il menu ≡ e il pulsante **Evaluate** si spostano in basso a destra.
+- I dati restano **nel browser del dispositivo** su cui vengono creati: aprendo il sito prima dal telefono e poi dal computer, sul computer si ritrova il record di esempio, non i record inseriti dal telefono.
+- Safari (iPhone, iPad e Mac) può cancellare i dati salvati da un sito dopo circa 7 giorni senza visite: al ritorno il visitatore ritrova il record di esempio.
+
 ## Importazione da Excel
 
 1. Menu **≡ → Download Excel import template**: il file ha un foglio per tabella (`HERITAGE_ASSET`, `ACTIVITY`, `DIGITAL_RESOURCE`, `RESTORATION`) e un foglio `Instructions`.

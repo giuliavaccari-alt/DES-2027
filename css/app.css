@@ -1,7 +1,8 @@
 /* DES 2027 – runtime base styles (FileMaker layout engine for the web) */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; height: 100%; }
-body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; background: rgb(240,240,240); overflow: hidden; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; background: rgb(240,240,240); overflow: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.fm-window { -webkit-overflow-scrolling: touch; }
 
 /* ---------- window ---------- */
 .fm-window { position: absolute; inset: 0; overflow: auto; background: rgb(240,240,240); }
@@ -194,10 +195,36 @@ body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; background: r
 .fm-intro-sec { background: #fff; color: rgb(74,74,74); border: 1px solid rgb(74,74,74); border-radius: 4px; padding: 6px 16px; font: bold 13px Arial, sans-serif; cursor: pointer; }
 .fm-intro-sec:hover { background: rgb(235,235,235); }
 .fm-intro-foot a.fm-intro-link { font-size: 12px; }
-@media (max-width: 1250px) {
-  /* narrow windows: the pill would cover the layout's own top-bar buttons, so it floats at the bottom right instead */
-  .fm-util > button.fm-eval { position: fixed; right: 18px; bottom: 18px; height: 34px; padding: 0 18px; border-radius: 17px;
-    background: rgb(74,74,74); border: 0; color: #fff; font-size: 13px; box-shadow: 0 3px 12px rgba(0,0,0,.3); }
+@media (max-width: 1250px), (pointer: coarse) {
+  /* narrow windows and touch screens: menu and Evaluate float at the bottom right, so they never cover the layout's own buttons */
+  .fm-util { top: auto; bottom: 16px; right: 16px; gap: 10px; }
+  .fm-util > button.fm-eval { height: 38px; padding: 0 18px; border-radius: 19px; background: rgb(74,74,74); border: 0; color: #fff;
+    font-size: 13px; box-shadow: 0 3px 12px rgba(0,0,0,.3); }
   .fm-util > button.fm-eval:hover { background: rgb(30,30,30); color: #fff; }
+  .fm-util > button:not(.fm-eval) { width: 38px; height: 38px; border-radius: 50%; background: rgb(74,74,74); padding: 10px; box-shadow: 0 3px 12px rgba(0,0,0,.3); }
+  .fm-util > button:not(.fm-eval) svg { fill: #fff; width: 18px; height: 16px; }
+  .fm-util .menu { top: auto; bottom: 48px; max-height: calc(100vh - 90px); overflow-y: auto; }
 }
+
 .fm-remind { width: 480px; }
+
+/* ---------- phones & tablets ---------- */
+@supports (height: 100dvh) {
+  .fm-intro { max-height: calc(100dvh - 24px); }
+  .fm-survey { height: calc(100dvh - 24px); }
+  .fm-card { max-height: calc(100dvh - 16px); }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .fm-intro-back { padding: 12px; }
+  .fm-survey { width: 100%; }
+  .fm-intro-head { padding: 12px 16px; }
+  .fm-intro-body { padding: 12px 16px 4px; }
+  .fm-intro-foot { flex-wrap: wrap; padding: 10px 16px 14px; gap: 8px; }
+  .fm-intro-foot label { margin-left: 0; width: 100%; order: 3; }
+  .fm-intro-go, .fm-intro-sec { padding: 9px 18px; }
+  .fm-card { width: calc(100vw - 12px); }
+  .fm-card-close { width: 30px; height: 30px; }
+  .fm-dlg { margin-top: 8vh; }
+  .fm-dlg button { padding: 8px 14px; }
+  .fm-util .menu div { padding: 10px 16px; }
+}
