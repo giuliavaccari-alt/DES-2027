@@ -172,7 +172,8 @@ for vl in root.iter('ValueList'):
     src = vl.find('Source').get('value')
     if src == 'Custom':
         txt = vl.find('CustomValues/Text').text or ''
-        valuelists[vl.get('name')] = {'type': 'custom', 'values': [v for v in re.split(r'\r\n|\r|\n', txt) if v != '']}
+        # web demo is in English: the Italian "SI" checkbox value becomes "Yes"
+        valuelists[vl.get('name')] = {'type': 'custom', 'values': [('Yes' if v == 'SI' else v) for v in re.split(r'\r\n|\r|\n', txt) if v != '']}
     else:
         fld = vl.find('Field')
         pf = fld.find('PrimaryField/FieldReference'); sf = fld.find('SecondaryField/FieldReference')

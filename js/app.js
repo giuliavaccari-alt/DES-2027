@@ -1279,7 +1279,7 @@
   function convertCell(table, name, v, warn) {
     const f = fdef(table, name); if (!f) return v;
     if (v instanceof Date) return fmtDate(v);
-    if (typeof v === 'boolean') v = v ? 'SI' : '';
+    if (typeof v === 'boolean') v = v ? 'Yes' : '';
     if (f.type === 'Date') {
       const d = parseDate(String(v)); if (d) return fmtDate(d);
       warn(`“${name}”: “${v}” is not a valid date, kept as text`); return String(v).trim();
