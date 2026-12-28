@@ -1,6 +1,6 @@
 # DES 2027 – Digital Heritage Documentation
 
-*English version: [README.md](README.md). Dizionario dei campi, liste valori, relazioni e modello di importazione Excel: cartella [`docs/`](docs/). Versione archiviata: <https://doi.org/10.5281/zenodo.25715527>*
+*English version: [README.md](README.md). Dizionario dei campi, liste valori, relazioni e modello di importazione Excel: cartella [`docs/`](docs/). Versione archiviata: <https://doi.org/10.5281/zenodo.25722187>*
 
 Versione web indipendente (HTML + CSS + JavaScript, senza server e senza dipendenze) del database FileMaker **DES_2027.fmp12**.
 

@@ -1,6 +1,6 @@
 # DES 2027 – Digital Heritage Documentation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25715527.svg)](https://doi.org/10.5281/zenodo.25715527)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25722187.svg)](https://doi.org/10.5281/zenodo.25722187)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 
 **DES 2027 (Data Entry Sheet)** is a relational database for integrating the cataloguing of sculptural heritage with its 3D documentation. It was designed for the plaster cast collection of the Academy of Fine Arts of Florence. It links each heritage asset to:
@@ -11,7 +11,7 @@
 This repository contains the **web version** of the FileMaker Pro prototype (`DES_2027.fmp12`). It is a standalone application in HTML, CSS and JavaScript, with no server, no installation and no external libraries.
 
 - **Live demo:** <https://giuliavaccari-alt.github.io/DES-2027/> (best viewed on a computer)
-- **Archived version (Zenodo):** <https://doi.org/10.5281/zenodo.25715527>
+- **Archived version (Zenodo):** <https://doi.org/10.5281/zenodo.25722187>
 - **Data dictionary:** [`docs/`](docs/) (every table and field, value lists, relationships)
 - Italian version of this file: [README.it.md](README.it.md)
 
@@ -21,7 +21,7 @@ This repository contains the **web version** of the FileMaker Pro prototype (`DE
 
 ## How to cite
 
-> Vaccari, G. (2026). *DES 2027 – Digital Heritage Documentation (web demo)* (Version v1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25715527
+> Vaccari, G. (2026). *DES 2027 – Digital Heritage Documentation (web demo)* (Version v1.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25722187
 
 ---
 
