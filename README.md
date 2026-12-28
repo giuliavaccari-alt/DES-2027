@@ -1,144 +1,228 @@
 # DES 2027 – Digital Heritage Documentation
 
-Versione web indipendente (HTML + CSS + JavaScript, senza server e senza dipendenze) del database FileMaker **DES_2027.fmp12**.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25715527.svg)](https://doi.org/10.5281/zenodo.25715527)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-> **Versione dimostrativa.** Questa applicazione è un esempio di come può essere strutturato e di come funziona un sistema di documentazione digitale dei beni culturali. Non è un database condiviso né un archivio pubblico: chi la apre trova un record di esempio precompilato e può creare, modificare ed eliminare record liberamente. Tutto resta **nel suo browser, sul suo computer**: nulla viene inviato a un server o pubblicato, e nessun visitatore vede i record degli altri.
+**DES 2027 (Data Entry Sheet)** is a relational database for integrating the cataloguing of sculptural heritage with its 3D documentation. It was designed for the plaster cast collection of the Academy of Fine Arts of Florence. It links each heritage asset to:
+- the documentation activities carried out on it (photogrammetry, 3D scanning, 3D printing);
+- the digital resources those activities produce;
+- the restoration treatments it has undergone.
 
-## Al primo avvio
+This repository contains the **web version** of the FileMaker Pro prototype (`DES_2027.fmp12`). It is a standalone application in HTML, CSS and JavaScript, with no server, no installation and no external libraries.
 
-- Compare una breve **introduzione** (italiano / inglese) che spiega lo scopo della demo. Si può nascondere con *Non mostrare più all'avvio* e riaprire da **≡ → About this demo…**.
-- L'archivio contiene già il bene di esempio **HA-0001 – Lia** (calco in gesso, Accademia di Belle Arti di Firenze; dati, immagine e modello 3D dal Catalogo generale dei Beni Culturali e da Sketchfab) con due attività di fantasia (fotogrammetria e stampa 3D), due risorse digitali (modello master e modello per la stampa, derivato dal primo) e un restauro collegato ad attività e risorsa.
-- **≡ → Reset demo data…** sostituisce i dati presenti nel browser con il record di esempio originale.
-- Il pulsante **Evaluate** in alto a destra (e la voce *Evaluate the software…* del menu ≡, oltre al pulsante *Questionario* nell'introduzione) apre in una finestra il **questionario di valutazione** anonimo su Google Moduli: profilo, funzioni provate, System Usability Scale (SUS), valutazione del modello di documentazione e domande aperte. Le risposte vengono raccolte da Google Moduli, non dall'app. Per non dimenticarlo, l'app propone il questionario una volta per visita: quando il puntatore esce dalla pagina verso le schede o la chiusura del browser (dopo almeno 90 secondi di utilizzo), oppure dopo 6 minuti. Non compare se il questionario è già stato aperto nella visita, mentre si sta scrivendo in un campo, o se si è scelto *L'ho già compilato*. Link diretto: <https://docs.google.com/forms/d/e/1FAIpQLSfBW-ZiPrNFUfeYyQzrHET6bhqpgd4qOntDf2WuX0nmbzfSHA/viewform>
+- **Live demo:** <https://giuliavaccari-alt.github.io/DES-2027/> (best viewed on a computer)
+- **Archived version (Zenodo):** <https://doi.org/10.5281/zenodo.25715527>
+- **Data dictionary:** [`docs/`](docs/) (every table and field, value lists, relationships)
+- Italian version of this file: [README.it.md](README.it.md)
 
-Per usare esempi diversi: inserisci i record nell'app, esporta con **≡ → Export backup (JSON)** e copia l'oggetto `db.data` del file esportato al posto di `data` in `js/demo-data.js`.
+> **Demo version.** The application is a working example of the proposed data model. It is not a shared database or a public repository. It opens with a pre-filled sample record, and users can freely create, edit and delete records. All data stay **in the user's own browser**: nothing is sent to a server, and no visitor can see anyone else's records.
 
-L'applicazione riproduce i formati, le relazioni, le liste valori, i calcoli e gli script del prototipo FileMaker:
+---
 
-| Formato FileMaker | Funzione |
+## How to cite
+
+> Vaccari, G. (2026). *DES 2027 – Digital Heritage Documentation (web demo)* (Version v1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25715527
+
+---
+
+## Quick start
+
+**Online:** open <https://giuliavaccari-alt.github.io/DES-2027/>.
+
+**Locally:** download the repository (*Code → Download ZIP*, or the archive on Zenodo), unzip it and double-click `index.html`. Any up-to-date browser works: Chrome, Firefox, Safari or Edge, on Windows, macOS or Linux. Nothing needs to be installed.
+
+**On first launch:**
+- A short **introduction** (English / Italian) explains the purpose of the demo. You can reopen it from **≡ → About this demo…**.
+- The database already contains the sample heritage asset **HA-0001 – Lia**. It is a plaster cast from the Academy of Fine Arts of Florence, with catalogue data and image from the General Catalogue of Cultural Heritage (ICCD no. 0900450836) and its 3D model on Sketchfab.
+- Linked to Lia are:
+  - two fictitious activities: photogrammetry and 3D printing;
+  - two digital resources: a master model, and a printable model derived from it;
+  - one restoration, linked to the photogrammetry activity and to the master model.
+- **≡ → Reset demo data…** restores the original sample record at any time.
+- **≡ → Delete all data…** gives you an empty database to fill with your own records.
+
+---
+
+## Data model
+
+The database consists of **six tables**. The four main tables are described in the [data dictionary](docs/data_dictionary.csv). The two join tables link restorations to the activities and digital resources that document them.
+
+| Table | Fields* | Content |
+|---|---|---|
+| `HERITAGE_ASSET` | 76 | Catalogue data of the object (ICCD-aligned), 3D model and ICCD image (web viewers), loan, conservation status, notes |
+| `ACTIVITY` | 79 | Documentation activities. General information (dates, operator, purpose, issues, methodological decisions) plus specific fields for **Photogrammetry**, **3D Scanner** or **3D Printing**, shown according to `Activity_Type` |
+| `DIGITAL_RESOURCE` | 35 | Digital outputs: name, type, version, status, file format and size, geometry and texture, derivation, repository and access conditions |
+| `RESTORATION` | 17 | Conservation treatments: dates, restorer, laboratory, intervention type, condition before and after, materials, report (PDF) |
+| `RESTORATION_ACTIVITY` | 3 | Join table: restoration ↔ activity, with the documentation phase (e.g. pre-treatment) |
+| `RESTORATION_DIGITAL_RESOURCE` | 3 | Join table: restoration ↔ digital resource, with the documentation phase |
+
+\*Excluding the five system fields present in every table: primary key, and creation and modification timestamps and accounts.
+
+```mermaid
+erDiagram
+    HERITAGE_ASSET ||--o{ ACTIVITY : "documented by (fk_Object)"
+    HERITAGE_ASSET ||--o{ DIGITAL_RESOURCE : "has (fk_Heritage_Asset)"
+    HERITAGE_ASSET ||--o{ RESTORATION : "undergoes (fk_Heritage_Asset)"
+    ACTIVITY ||--o{ DIGITAL_RESOURCE : "produces (fk_Activity)"
+    DIGITAL_RESOURCE ||--o{ DIGITAL_RESOURCE : "derived into (Related_Digital_Resource)"
+    RESTORATION ||--o{ RESTORATION_ACTIVITY : "documented by (fk_Restoration)"
+    ACTIVITY ||--o{ RESTORATION_ACTIVITY : "fk_Activity"
+    RESTORATION ||--o{ RESTORATION_DIGITAL_RESOURCE : "documented by (fk_Restoration)"
+    DIGITAL_RESOURCE ||--o{ RESTORATION_DIGITAL_RESOURCE : "fk_Digital_Resource"
+```
+
+**How records are linked:**
+- Every record has a primary key, `ChiavePrimaria` (Italian for "primary key"), which is a unique identifier generated automatically.
+- A heritage asset can have many activities, digital resources and restorations.
+- Each digital resource records the activity that produced it and, if relevant, the resource it derives from. For example, *DR-02 3D printable model* is derived from *DR-01 master model*.
+- A restoration can be linked to several activities and digital resources of the same asset, through the two join tables.
+- Pop-up menus only offer records belonging to the same heritage asset.
+
+**Codes** are generated as in FileMaker:
+- `Heritage Asset ID` is a serial number (`HA-0001`, `HA-0002`…). It is required and unique, and a code is never reused, even after the record is deleted.
+- Activities, digital resources and restorations are numbered within each asset (`A-01`, `DR-01`, `R-01`) by calculated fields.
+
+### Documentation files ([`docs/`](docs/))
+
+| File | Content |
 |---|---|
-| **Data_Entry_Sheet** | Scheda principale *Heritage Asset* con visualizzatori web (modello 3D / immagine ICCD), portali *Activity*, *Digital Resource*, *Restoration*, ricerca rapida, navigazione record |
-| **Activity Detail** | Finestra scheda dell'attività; i pannelli *Photogrammetry*, *3D Scanner*, *3D Printing* compaiono in base ad *Activity Type* |
-| **DIGITAL_RESOURCE** | Finestra scheda della risorsa digitale (versioni, derivazioni, file, geometria, texture, accesso) |
-| **RESTORATION** | Finestra scheda del restauro con i portali di collegamento ad attività e risorse digitali |
-| **Advanced_Search** | Ricerca avanzata in modo Trova con popover per tabella, richieste multiple **OR** e **NOT** |
-| **Search_Results** | Elenco dei risultati con apertura del record |
+| [`data_dictionary.csv`](docs/data_dictionary.csv) | One row per field (243): table, field name, data type (text, number, date, timestamp, container), field kind, key role, label shown on the layout, layout and section, input control, value list, auto-enter options or calculation formula, validation, visibility condition, description of keys, system and calculated fields |
+| [`value_lists.csv`](docs/value_lists.csv) | The 24 value lists (controlled vocabularies): custom values, or the field they are drawn from |
+| [`relationships.csv`](docs/relationships.csv) | The 12 relationships of the FileMaker relationship graph, with match conditions and create/delete options |
+| [`import_template.xlsx`](docs/import_template.xlsx) | Empty Excel template for importing data: one sheet per table, with drop-down lists for the value lists |
 
-## Pubblicazione su GitHub Pages
+The documentation files are generated from the structure exported from FileMaker (`js/spec.js`) by `node tools/make_dictionary.js`. Some field names keep the spelling of the original prototype (e.g. `Autor`, `Tecnique`, `Sofrware`), so that they match the FileMaker file exactly.
 
-1. Crea un repository su GitHub e carica **tutto il contenuto di questa cartella** (`index.html`, `css/`, `js/`, `tools/`, `README.md`, `.nojekyll`).
-2. Nel repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, scegli il branch `main` e la cartella `/ (root)`, poi **Save**.
-3. Dopo circa un minuto l'app è online all'indirizzo `https://<utente>.github.io/<repository>/`.
+---
 
-L'app funziona anche in locale: basta aprire `index.html` con un doppio clic.
+## Layouts and functions
 
-## Dove vengono salvati i dati
+The application reproduces the layouts, relationships, value lists, calculations and scripts of the FileMaker prototype.
 
-GitHub Pages ospita solo file statici, quindi i record sono salvati **nel browser** di chi usa l'app (IndexedDB). Ogni computer e ogni browser ha il proprio archivio.
+| FileMaker layout | Function |
+|---|---|
+| **Data_Entry_Sheet** | Main *Heritage Asset* sheet with web viewers (3D model / ICCD image), *Activity*, *Digital Resource* and *Restoration* portals, quick search, record navigation |
+| **Activity Detail** | Activity card window. The *Photogrammetry*, *3D Scanner* and *3D Printing* panels appear according to *Activity_Type* |
+| **DIGITAL_RESOURCE** | Digital resource card window: versions, derivation, file, geometry, texture, access |
+| **RESTORATION** | Restoration card window, with portals linking activities and digital resources |
+| **Advanced_Search** | Advanced search in Find mode, with one popover per table and multiple **OR** / **NOT** requests |
+| **Search_Results** | List of results; each row opens its record |
 
-Il menu **≡** in alto a destra (sulla barra nera) permette di:
+**Creating, editing and deleting records**
+- **+** on the *HERITAGE ASSET* bar creates a new asset.
+- **+** on *ACTIVITY*, *DIGITAL RESOURCE* and *RESTORATION* creates a linked record and opens it in a card window.
+- **OPEN** opens the related record. **SAVE & CLOSE** or **X** save and close it.
+- The bin runs the delete scripts, with the same checks as FileMaker. An asset that still has linked activities, resources or restorations cannot be deleted, and neither can a digital resource from which other models are derived.
 
-- **Export backup (JSON)**: scarica l'intero archivio, inclusi i PDF dei campi contenitore;
-- **Import backup (JSON)**: sostituisce i dati con un backup (per spostare i dati su un altro computer);
-- **Import from Excel / CSV…**: importa beni, attività, risorse digitali e restauri da un file `.xlsx` o `.csv` (vedi sotto);
-- **Download Excel import template**: scarica il modello Excel già pronto, con i menu a tendina delle liste valori;
-- **Export all to Excel (.xlsx)**: esporta tutto in un file Excel con lo stesso formato del modello (si può modificare e reimportare);
-- **Export … (CSV)**: esporta ogni tabella in CSV;
-- **Delete all data**: svuota l'archivio (il record di esempio non viene ricaricato; per riaverlo usa *Reset demo data*).
+**Searching**
+- **Quick search:** type in *Search* and press the magnifier or Enter. It searches every field on the layout, portals included.
+- **Advanced Research:** fill in the criteria in the popovers, then use **OR** / **NOT** / **Reset** / **Search**.
+- FileMaker find operators are supported: `=` (empty), `==` (exact), `*`, `"phrase"`, `<`, `>`, `<=`, `>=`, `...` (range).
 
-Esporta un backup regolarmente: se si cancellano i dati di navigazione del browser, l'archivio locale viene perso.
+**Container fields** (*Global_Settings_PDF*, *Restoration_Report_PDF*) accept a file by click or drag and drop. The download button exports the file.
 
-## Telefono, tablet e browser
+Dates use the `dd/mm/yyyy` format.
 
-L'app funziona con i browser aggiornati (Safari, Chrome, Firefox, Edge) su Mac, Windows, iPhone, iPad e Android. **Si consiglia di usare la demo da computer**: è pensata per uno schermo ampio, come la scheda FileMaker originale (anche l'introduzione lo ricorda).
+---
 
-- Sul **computer** le schede sono identiche a quelle di FileMaker.
-- Sul **telefono** (schermi larghi meno di 760 px) le schede si dispongono su **una colonna**: etichetta sopra il campo, stessi colori e stili, sezioni lette nell'ordine della scheda, portali come elenchi e schede correlate a tutto schermo. È una versione semplificata per consultare e provare la demo.
-- Sul **tablet** la scheda completa viene ridotta alla larghezza dello schermo e si ingrandisce con due dita.
-- Su schermi stretti e touch il menu ≡ e il pulsante **Evaluate** si spostano in basso a destra.
-- I dati restano **nel browser del dispositivo** su cui vengono creati: aprendo il sito prima dal telefono e poi dal computer, sul computer si ritrova il record di esempio, non i record inseriti dal telefono.
-- Safari (iPhone, iPad e Mac) può cancellare i dati salvati da un sito dopo circa 7 giorni senza visite: al ritorno il visitatore ritrova il record di esempio.
+## Where data are stored, and how to export them
 
-## Importazione da Excel
+The application is a static website, so records are saved **in the browser** of whoever uses it, using IndexedDB. Each computer and each browser has its own database. The **≡** menu offers the following:
 
-1. Menu **≡ → Download Excel import template**: il file ha un foglio per tabella (`HERITAGE_ASSET`, `ACTIVITY`, `DIGITAL_RESOURCE`, `RESTORATION`) e un foglio `Instructions`.
-2. Compila una riga per record. Puoi anche usare un tuo file Excel: le colonne vengono riconosciute dal nome del campo **o dall'etichetta mostrata nella scheda** (es. "Asset Name", "Catalogue Number"); le colonne non riconosciute sono ignorate. Sono accettati anche i file CSV (separatore `,` `;` o tabulazione).
-3. Menu **≡ → Import from Excel / CSV…**: per ogni foglio l'app propone la tabella di destinazione (dal nome del foglio, anche in italiano: *Beni*, *Attività*, *Restauri*…, o dalle colonne) e mostra quali colonne verranno importate. Scegli la modalità e premi **Import**; al termine compare il riepilogo (aggiunti / aggiornati / saltati, con il motivo).
+- **Export all to Excel (.xlsx)** exports every table in the same format as the import template. The file can be edited and imported again.
+- **Export … (CSV)** exports one table as CSV.
+- **Export backup (JSON)** saves the whole database, PDFs included. **Import backup (JSON)** restores it, for example on another computer.
+- **Download Excel import template** downloads the template, with drop-down lists for the value lists.
+- **Import from Excel / CSV…** imports heritage assets, activities, digital resources and restorations.
 
-Regole:
+Export a backup regularly. Clearing the browser's data deletes the local database. Safari may also delete a site's data after about 7 days without visits.
 
-- **Heritage Asset ID** vuoto → viene assegnato il codice automatico successivo; se indicato, viene usato quel codice.
-- Nei fogli di attività, risorse digitali e restauri la colonna **Heritage Asset ID** collega la riga al suo bene (deve esistere nell'app o nello stesso file). Le righe con un codice inesistente vengono saltate e segnalate.
-- I numeri progressivi (*Activity_Number*, *Digital_Resource_Number*, *Restoration_Number*) vuoti vengono calcolati come in FileMaker (massimo del bene + 1).
-- Nelle risorse digitali, **Activity_Code** (es. `A-01`) e **Related_Digital_Resource_Code** (es. `DR-01`) collegano attività e risorsa di derivazione dello stesso bene.
-- Date: celle data di Excel oppure testo `gg/mm/aaaa`. I valori delle liste (es. *photogrammetry*) vengono uniformati alla lista (*Photogrammetry*); per *On Loan* sono accettati sì/si/yes/x.
-- Modalità **Add new records only**: i codici già presenti vengono saltati. Le righe senza codice vengono sempre aggiunte come nuovi record, quindi reimportando due volte lo stesso file senza codici si creano dei doppioni.
-- Modalità **Add new records and update existing ones**: i record con lo stesso codice vengono aggiornati; le celle vuote non cancellano i valori esistenti.
-- I file PDF dei campi contenitore non si importano da Excel: si inseriscono nella scheda.
-- È supportato il formato `.xlsx` (Excel 2007 e successivi, LibreOffice, Numbers, Google Fogli). Il vecchio `.xls` va salvato prima come `.xlsx` o CSV.
+### Importing from Excel
 
-## Funzionamento (come in FileMaker)
+1. Fill in one row per record, using the template or your own file.
+   - Columns are recognised by field name **or** by the label shown on the layout. Unrecognised columns are ignored.
+   - CSV files are also accepted, with `,`, `;` or tab as separator.
+2. In child sheets (activities, digital resources, restorations), the **Heritage Asset ID** column links each row to its asset.
+3. Some fields can be left empty:
+   - an empty *Heritage Asset ID* gets the next automatic code;
+   - empty progressive numbers (*Activity_Number*, *Digital_Resource_Number*, *Restoration_Number*) are calculated as in FileMaker.
+4. In digital resources, **Activity_Code** (e.g. `A-01`) and **Related_Digital_Resource_Code** (e.g. `DR-01`) link the resource to its activity and to the resource it derives from.
+5. Choose an import mode:
+   - **Add new records only**;
+   - **Add new records and update existing ones**: empty cells do not overwrite existing values.
 
-- **+** su *HERITAGE ASSET* crea un nuovo bene con *Heritage Asset ID* seriale (`HA-0001`, `HA-0002`, …); il campo è obbligatorio e univoco (con possibilità di forzare, come in FileMaker).
-- Come il numero di serie di FileMaker, **un codice già assegnato non viene mai riassegnato**, anche se il bene viene eliminato: eliminando HA-0003, il bene successivo sarà HA-0004. Il contatore tiene conto anche dei codici digitati a mano o importati (dopo HA-0050 viene HA-0051). Solo quando l'archivio è completamente vuoto la numerazione riparte da HA-0001.
-- **+** su *ACTIVITY*, *DIGITAL RESOURCE* e *RESTORATION* esegue gli script *New Activity*, *New Digital Resource* e *New Restoration*: crea il record collegato con numero progressivo (A-01, DR-01, R-01) e lo apre in una finestra scheda 1100 × 750.
-- **OPEN** nei portali apre il record correlato nella finestra scheda; **SAVE & CLOSE** o la **X** salvano e chiudono.
-- Il cestino esegue gli script di eliminazione con gli stessi controlli: un Heritage Asset con attività, risorse o restauri collegati non può essere eliminato, e una Digital Resource con modelli derivati nemmeno.
-- Nel restauro, **+** aggiunge una riga al portale; si sceglie fase e attività/risorsa (solo quelle dello stesso bene), **OPEN** la apre e la **X** rimuove solo il collegamento.
-- **Ricerca rapida**: digita nel campo *Search* e premi la lente (o Invio); cerca in tutti i campi presenti nel formato, portali compresi. La **X** azzera la ricerca.
-- **Advanced Research**: compila i criteri nei popover; **OR** aggiunge una richiesta, **NOT** aggiunge una richiesta di omissione, **Reset** ricomincia, **Search** esegue. Sono supportati gli operatori di ricerca FileMaker: `=` (vuoto), `==` (corrispondenza esatta), `*`, `"frase"`, `<`, `>`, `<=`, `>=`, `…` / `...` (intervallo).
-- I campi **contenitore** (*Global_Settings_PDF*, *Restoration_Report_PDF*) accettano un file con clic o trascinamento; il PDF viene mostrato nel campo e il pulsante di download esporta il file.
-- Date nel formato `gg/mm/aaaa`.
+   A summary at the end lists the records added, updated and skipped, with the reason for each skipped record.
 
-## Differenze rispetto a FileMaker
+The `.xlsx` format is supported: Excel 2007 or later, LibreOffice, Numbers or Google Sheets. PDF files for container fields cannot be imported from Excel.
 
-- Gli account e i set di privilegi (Admin, Reviewer, Viewer) non sono riprodotti: chi apre l'app ha accesso completo.
-- Le finestre "documento" (aperte dai portali del restauro) diventano finestre scheda sovrapposte.
-- In ricerca avanzata, quando esistono più richieste, sotto i pulsanti NOT/OR compare una piccola barra per scorrerle (in FileMaker questa informazione è nella barra di stato).
-- Il menu **≡** per backup ed esportazione non esiste nel prototipo: in FileMaker i dati sono nel file `.fmp12`.
+---
 
-## Struttura
+## Phones, tablets and browsers
+
+- On a **computer**, the layouts are identical to the FileMaker ones. This is the recommended way to use the demo.
+- On a **phone** (screens narrower than 760 px), the layouts are rearranged in a single column. This simplified view is meant for browsing and trying the demo.
+- On a **tablet**, the full layout is scaled to the width of the screen.
+
+---
+
+## Evaluation questionnaire
+
+The **Evaluate** button opens an anonymous evaluation questionnaire on Google Forms. It covers the user's profile, the functions tried, the System Usability Scale (SUS), an assessment of the documentation model, and open questions. Answers are collected by Google Forms, not by the application. Direct link: <https://docs.google.com/forms/d/e/1FAIpQLSfBW-ZiPrNFUfeYyQzrHET6bhqpgd4qOntDf2WuX0nmbzfSHA/viewform>
+
+---
+
+## Differences from FileMaker
+
+- Accounts and privilege sets (Admin, Reviewer, Viewer) are not reproduced: anyone who opens the application has full access.
+- "Document" windows opened from the restoration portals become overlapping card windows.
+- The **≡** menu, with backup, import and export, does not exist in the prototype, where data are stored in the `.fmp12` file.
+
+---
+
+## Repository structure
 
 ```
-index.html                 pagina dell'app
-css/app.css                motore di visualizzazione (stili di base)
-css/theme-*.css            temi FileMaker convertiti (Illuminato, Blu Apex)
-css/local.css              stili locali di ogni oggetto dei formati
-js/spec.js                 formati, campi, relazioni e liste valori estratti dall'XML
-js/app.js                  motore: dati, relazioni, calcoli, script, ricerca, importazione
-js/xlsx-lite.js            lettura/scrittura di file Excel (.xlsx) e CSV, senza librerie esterne
-js/demo-data.js            record di esempio caricato al primo avvio e da "Reset demo data"
-tools/extract.py           generatore di spec.js e dei CSS dall'XML di FileMaker
+index.html                 application page
+css/app.css                rendering engine (base styles, phone layout)
+css/theme-*.css            FileMaker themes, converted
+css/local.css              local styles of every layout object
+js/spec.js                 layouts, fields, relationships and value lists extracted from the FileMaker XML
+js/app.js                  engine: data, relationships, calculations, scripts, search, import/export
+js/xlsx-lite.js            reading/writing of Excel (.xlsx) and CSV files, no external libraries
+js/demo-data.js            sample record, loaded on first launch and by "Reset demo data"
+docs/                      data dictionary, value lists, relationships, Excel import template
+tools/extract.py           generates spec.js and the CSS files from the FileMaker XML
+tools/make_dictionary.js   generates the files in docs/ from spec.js
 ```
 
-### Aggiornare dopo una modifica in FileMaker
+### Regenerating after a change in FileMaker
 
-Se modifichi il file FileMaker, esporta di nuovo **File → Salva una copia come → XML** e rigenera:
+Export the FileMaker file again with **File → Save a Copy As → XML**, then run:
 
 ```bash
-iconv -f UTF-16 -t UTF-8 DES_2027.xml > des.xml     # l'XML di FileMaker è in UTF-16
+iconv -f UTF-16 -t UTF-8 DES_2027.xml > des.xml     # FileMaker XML is UTF-16
 python3 tools/extract.py des.xml gen
 cp gen/spec.js js/ && cp gen/theme-*.css gen/local.css css/
+node tools/make_dictionary.js                         # updates docs/
 ```
 
-Nuovi oggetti, campi, liste valori e condizioni "nascondi oggetto" vengono ripresi automaticamente. Eventuali nuovi script vanno aggiunti a mano in `js/app.js` (oggetto `SCRIPTS`).
+New objects, fields, value lists and "hide object when" conditions are picked up automatically. New scripts must be added by hand in `js/app.js` (the `SCRIPTS` object).
 
-## Crediti
+---
 
-- **Ideazione, ricerca e progettazione; struttura del database e prototipo FileMaker:** Giulia Vaccari
-- **Contesto:** Dottorato di Interesse Nazionale in Scienze del Patrimonio Culturale – curriculum *New Media per la Comunicazione e la Valorizzazione del Patrimonio Artistico*, 39° ciclo (dall'a.a. 2023/2024)
+## Credits
+
+- **Concept, research and design; database structure and FileMaker prototype:** Giulia Vaccari
+- **Context:** National PhD Programme in Cultural Heritage Science (Dottorato di Interesse Nazionale in Scienze del Patrimonio Culturale), curriculum *New Media per la Comunicazione e la Valorizzazione del Patrimonio Artistico*, 39th cycle (from a.y. 2023/2024)
 - **Tutor:** Juri Ciani
-- **Modello 3D di "Lia":** Giulia Vaccari, Juri Ciani – licenza [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), ospitato su Sketchfab (solo visualizzazione)
-- **Dati e immagine del bene:** [Catalogo generale dei Beni Culturali](https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0900450836) – ICCD, Ministero della Cultura; opera conservata presso l'Accademia di Belle Arti di Firenze
-- **Versione web:** conversione in HTML e JavaScript del prototipo FileMaker realizzata con Claude (Anthropic), su progetto e indicazioni di Giulia Vaccari
+- **3D model of "Lia":** Giulia Vaccari, Juri Ciani. CC BY-NC 4.0, hosted on Sketchfab (view only)
+- **Heritage asset data and image:** [General Catalogue of Cultural Heritage](https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0900450836) (ICCD, Italian Ministry of Culture). The artwork is held by the Academy of Fine Arts of Florence.
+- **Web version:** the conversion of the FileMaker prototype into HTML and JavaScript was carried out with the assistance of Claude (Anthropic), based on the design and specifications of Giulia Vaccari.
 
-Attività, risorse digitali e restauro collegati al record di esempio sono dati dimostrativi di fantasia.
+The activities, digital resources and restoration linked to the sample record are fictitious demo data.
 
-© 2027 Giulia Vaccari – uso non commerciale. Nell'app i crediti sono in **≡ → Credits…** e nell'introduzione.
+## License
 
-## Licenza
+© 2027 Giulia Vaccari. This project is licensed under the **[Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)**. You may share and adapt it with attribution (Giulia Vaccari, DES 2027), but not for commercial purposes. See [LICENSE](LICENSE).
 
-Questo progetto è distribuito con licenza **[Creative Commons Attribuzione – Non commerciale 4.0 Internazionale (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.it)**: puoi condividerlo e modificarlo citando l'autrice (Giulia Vaccari, DES 2027), ma non usarlo a scopo commerciale. Il testo è nel file [LICENSE](LICENSE).
-
-I dati e l'immagine del bene provenienti dal Catalogo generale dei Beni Culturali (ICCD) restano soggetti alle condizioni dei rispettivi titolari e non sono coperti da questa licenza.
-
+Catalogue data and the image of the heritage asset from the General Catalogue of Cultural Heritage (ICCD) remain subject to the terms of their owners and are not covered by this license.

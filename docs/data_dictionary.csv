@@ -1,0 +1,244 @@
+table,field,data_type,field_kind,key,label_on_layout,layout,section,input_control,value_list,auto_enter_or_calculation,validation,visibility,description
+HERITAGE_ASSET,ChiavePrimaria,Text,Normal,Primary key,,,,,,Auto-enter calculation (unique identifier),,,"Primary key (unique identifier, generated automatically)"
+HERITAGE_ASSET,IndicatoreDataOraCreazione,Timestamp,Normal,,,,,,,Auto-enter: creation timestamp,,,Creation timestamp (automatic)
+HERITAGE_ASSET,CreatoDa,Text,Normal,,,,,,,Auto-enter: creation account name,,,Account that created the record (automatic)
+HERITAGE_ASSET,IndicatoreDataOraModifica,Timestamp,Normal,,,,,,,Auto-enter: modification timestamp,,,Modification timestamp (automatic)
+HERITAGE_ASSET,ModificatoDa,Text,Normal,,,,,,,Auto-enter: modification account name,,,Account that last modified the record (automatic)
+HERITAGE_ASSET,Catalogue Number,Number,Normal,,Catalogue Number,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Unique Identifier,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Category,Text,Normal,,Category,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Autor,Text,Normal,,Autor,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Title,Text,Normal,,Title,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Date,Number,Normal,,Date,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Dimension cm,Text,Normal,,Dimension cm,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Location,Text,Normal,,Location,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Site,Text,Normal,,Site,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Origin,Text,Normal,,Origin,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Material,Text,Normal,,Material,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Tecnique,Text,Normal,,Tecnique,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Original artwork,Text,Normal,,Original artwork,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Conservation Status,Text,Normal,,Conservation Status,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Methodology,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Acquisition 2D,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,File Format,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Focal Length mm,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,ISO,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Dimensions px,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Camera,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Scanner 3D,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Lighting setup,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Hardware,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Software,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,PROCESSING SOFTWARE,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Input File Format,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Input Dimensions px,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Input Resolution dpi,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Number images,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,HIGH Texture number,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,HIGH Texture px,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,LOW Texture number,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,LOW Texture px,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Target Triangle Percentage,Number,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Photographer,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Modeler,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,3D Model,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Model 3D,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,PDF,Container (image/file),Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,IMMAGINE,Container (image/file),Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,NOTE,Text,Normal,,Dimension cm,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Global Settings,Container (image/file),Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,High Report,Container (image/file),Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Low Report,Container (image/file),Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,HIGH Mesh tris,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,LOW Mesh tris,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Model 3D 2,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Model 3D 3,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Model 3D 4,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Model 3D 5,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Model 3D 6,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Dry Dusting,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Pre Cleaning,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Pre Consolidation,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Surface Cleaning,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Conservation treatment,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Digital Restoration,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,On Loan,Text,Normal,,On Loan,Data_Entry_Sheet,HERITAGE ASSET,Checkbox,Model 3D,,,,
+HERITAGE_ASSET,Loan Location,Text,Normal,,Location,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Loan Date,Date,Normal,,Date,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,Aperture,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,NOTE acquisizione,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,NOTE processing,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,ID_Asset,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,Record,Text,Calculated,,,Data_Entry_Sheet,,Edit box,,"Calculation: Get ( RecordNumber ) & "" / "" & Get ( FoundCount )",,,Calculated automatically
+HERITAGE_ASSET,Model 3D URL,Text,Normal,,,Data_Entry_Sheet,,Edit box,,,,,
+HERITAGE_ASSET,link_Catalogo_Generale,Text,Normal,,Link ICCD,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,ID Media,Number,Normal,,,,,,,"Serial number, starting from the next value, increment 1",,,Progressive number assigned automatically
+HERITAGE_ASSET,Heritage Asset ID,Text,Normal,,Heritage Asset ID,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,"Serial number, starting from HA-0001, increment 1","not empty, unique, user can override",,Progressive number assigned automatically
+HERITAGE_ASSET,Asset Name,Text,Normal,,Asset Name,Data_Entry_Sheet,HERITAGE ASSET,Edit box,,,,,
+HERITAGE_ASSET,ICCD_Image_URL,Text,Normal,,,Data_Entry_Sheet,,Edit box,,,,,
+HERITAGE_ASSET,ICCD_Image_Rights,Text,Normal,,,Data_Entry_Sheet,,Edit box,,,,,
+HERITAGE_ASSET,3D_model_Rights,Text,Normal,,,Data_Entry_Sheet,,Edit box,,,,,
+HERITAGE_ASSET,Model_Rights,Text,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+HERITAGE_ASSET,g_Quick_Search,Text,Normal,,Search,Data_Entry_Sheet,,Edit box,,,,,
+ACTIVITY,ChiavePrimaria,Text,Normal,Primary key,,,,,,Auto-enter calculation (unique identifier),,,"Primary key (unique identifier, generated automatically)"
+ACTIVITY,IndicatoreDataOraCreazione,Timestamp,Normal,,,,,,,Auto-enter: creation timestamp,,,Creation timestamp (automatic)
+ACTIVITY,CreatoDa,Text,Normal,,,,,,,Auto-enter: creation account name,,,Account that created the record (automatic)
+ACTIVITY,IndicatoreDataOraModifica,Timestamp,Normal,,,,,,,Auto-enter: modification timestamp,,,Modification timestamp (automatic)
+ACTIVITY,ModificatoDa,Text,Normal,,,,,,,Auto-enter: modification account name,,,Account that last modified the record (automatic)
+ACTIVITY,Activity_Number,Number,Normal,,Activity_Number,Activity Detail,,Edit box,,,,,
+ACTIVITY,Activity_Type,Text,Normal,,Activity Type,Activity Detail,,Pop-up menu,Activity_Type,,,,
+ACTIVITY,Activity_Date,Date,Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+ACTIVITY,Operator,Text,Normal,,Operator,Activity Detail,,Edit box,,,,,
+ACTIVITY,Purpose,Text,Normal,,Purpose,Activity Detail,,Edit box,,,,,
+ACTIVITY,Notes,Text,Normal,,Notes,Activity Detail,,Edit box,,,,,
+ACTIVITY,Activity_Code,Text,Calculated,,Activity_Code,Activity Detail,,Edit box,,"Calculation: ""A-"" & Right ( ""00"" & Activity_Number ; 2 )",,,Calculated automatically
+ACTIVITY,fk_Object,Text,Normal,Foreign key -> HERITAGE_ASSET.ChiavePrimaria,,,,,,,,,Link to the related HERITAGE_ASSET record
+ACTIVITY,Activity_Start_Date,Date,Normal,,Activity_Start_Date,Activity Detail,,Edit box,,,,,
+ACTIVITY,Activity_End_Date,Date,Normal,,Activity_End_Date,Activity Detail,,Edit box,,,,,
+ACTIVITY,Methodological decisions,Text,Normal,,Methodological decisions,Activity Detail,,Edit box,,,,,
+ACTIVITY,Issues,Text,Normal,,Issues,Activity Detail,,Edit box,,,,,
+ACTIVITY,Camera,Text,Normal,,Camera,Activity Detail,ACQUISITION EQUIPMENT,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Lens,Text,Normal,,Lens,Activity Detail,ACQUISITION EQUIPMENT,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Lighting Equipment,Text,Normal,,Lighting Equipment,Activity Detail,ACQUISITION EQUIPMENT,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Additional Equipment,Text,Normal,,Additional Equipment,Activity Detail,ACQUISITION EQUIPMENT,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Number of Images,Text,Normal,,Number of Images,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Image Format,Text,Normal,,Image Format,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Image Dimensions,Text,Normal,,Image Dimensions,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Focal Length,Text,Normal,,Focal Length,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,ISO,Text,Normal,,ISO,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Aperture,Text,Normal,,Aperture,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Shutter Speed,Text,Normal,,Shutter Speed,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,White Balance,Text,Normal,,White Balance,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Colour Space,Text,Normal,,Colour Space,Activity Detail,IMAGE DATASET & CAMERA SETTINGS,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Acquisition Methodology,Text,Normal,,Acquisition Methodology,Activity Detail,ACQUISITION METHODOLOGY,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Image Overlap,Number,Normal,,Image Overlap,Activity Detail,ACQUISITION METHODOLOGY,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Scale Reference Control Points,Number,Normal,,Scale Reference Control Points,Activity Detail,ACQUISITION METHODOLOGY,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Environmental Conditions,Text,Normal,,Environmental Conditions,Activity Detail,ACQUISITION CONDITIONS & NOTES,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Acquisition Notes,Text,Normal,,Acquisition Notes,Activity Detail,ACQUISITION CONDITIONS & NOTES,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Processing Sofrware,Text,Normal,,Processing Sofrware,Activity Detail,PROCESSING EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Sofrware Version,Text,Normal,,Sofrware Version,Activity Detail,PROCESSING EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Processing Hardware,Text,Normal,,Processing Hardware,Activity Detail,PROCESSING EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Processing Time,Text,Normal,,Processing Time,Activity Detail,PROCESSING EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Image Pre processing,Text,Normal,,Image Pre processing,Activity Detail,INPUT DATASET,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Masking,Text,Normal,,Masking,Activity Detail,INPUT DATASET,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Image Alignment,Text,Normal,,Image Alignment,Activity Detail,PHOTOGRAMMETRIC PROCESSING,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Scaling_Control Points,Text,Normal,,Scaling_Control Points,Activity Detail,SCAN PROCESSING,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Mesh Reconstruction,Text,Normal,,Mesh Reconstruction,Activity Detail,SCAN PROCESSING,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Texture Generation,Text,Normal,,Texture Generation,Activity Detail,SCAN PROCESSING,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Number of Input Images,Text,Normal,,Number of Input Images,Activity Detail,INPUT DATASET,Edit box,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,Mesh Editing_Optimisation,Text,Normal,,Mesh Editing,Activity Detail,SCAN PROCESSING,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Global Settings,Container (image/file),Normal,,,,,,,,,,Not shown on the layouts (technical or reserved field)
+ACTIVITY,Processing Notes,Text,Normal,,Processing Notes,Activity Detail,SCAN PROCESSING,Edit box,,,,Shown only when Activity_Type = 3D Scanner or Photogrammetry,
+ACTIVITY,Scanner,Text,Normal,,Scanner,Activity Detail,ACQUISITION EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Technology,Text,Normal,,Scanner Technology,Activity Detail,ACQUISITION EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Additional Equipment,Text,Normal,,Additional Equipment,Activity Detail,ACQUISITION EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scan File Format,Text,Normal,,Scan File Format,Activity Detail,SCANNING DATA & SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Resolution,Text,Normal,,Scanner Resolution,Activity Detail,SCANNING DATA & SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Accuracy,Text,Normal,,Scanner Accuracy,Activity Detail,SCANNING DATA & SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Calibration,Text,Normal,,Scanner Calibration,Activity Detail,SCANNING DATA & SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanning Settings,Text,Normal,,Scanning Settings,Activity Detail,SCANNING DATA & SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Acquisition Methodology,Text,Normal,,Acquisition Methodology,Activity Detail,ACQUISITION METHODOLOGY,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Tracking Method,Text,Normal,,Tracking Method,Activity Detail,ACQUISITION METHODOLOGY,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scale Reference_Control Points,Text,Normal,,Scale Reference_Control Points,Activity Detail,ACQUISITION METHODOLOGY,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Environmental Conditions,Text,Normal,,Environmental Conditions,Activity Detail,ACQUISITION CONDITIONS & NOTES,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scanner Acquisition Notes,Text,Normal,,Acquisition Notes,Activity Detail,ACQUISITION CONDITIONS & NOTES,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Number of Input Scans,Number,Normal,,Number of Input Scans,Activity Detail,INPUT DATASET,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scan Pre_processing,Text,Normal,,Scan Pre_processing,Activity Detail,INPUT DATASET,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Scan Registration,Text,Normal,,Scan Registration,Activity Detail,SCAN PROCESSING,Edit box,,,,Shown only when Activity_Type = 3D Scanner,
+ACTIVITY,Activity_Date_Display,Text,Calculated,,,Data_Entry_Sheet,,Edit box,,"Calculation: Case ( IsEmpty ( Activity_Start_Date ) ; """" ; IsEmpty ( Activity_End_Date ) or Activity_Start_Date = Activity_End_Date ; GetAsText ( Activity_Start_Date ) ; GetAsText ( Activity_Start_Date ) & "" – "" & GetAsText ( Activity_End_Date ) )",,,Calculated automatically
+ACTIVITY,Global_Settings_PDF,Container (image/file),Normal,,Global_Settings_PDF,Activity Detail,PHOTOGRAMMETRIC PROCESSING,Container,,,,Shown only when Activity_Type = Photogrammetry,
+ACTIVITY,3D_Printer,Text,Normal,,3D_Printer,Activity Detail,PRINTING EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Printing_Technology,Text,Normal,,Printing_Technology,Activity Detail,PRINTING EQUIPMENT,Pop-up menu,Printing_Technology_List,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Printing_Material,Text,Normal,,Printing_Material,Activity Detail,PRINTING EQUIPMENT,Pop-up menu,Printing_Material_List,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Additional_Printing_Equipment,Text,Normal,,Additional_Printing_Equipment,Activity Detail,PRINTING EQUIPMENT,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Input_File_Format,Text,Normal,,Input_File_Format,Activity Detail,INPUT MODEL,Pop-up menu,Input_File_Format_List,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Print_Scale,Text,Normal,,Print_Scale,Activity Detail,INPUT MODEL,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Print_Dimensions,Text,Normal,,Print_Dimensions,Activity Detail,INPUT MODEL,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Slicing_Software,Text,Normal,,Slicing_Software,Activity Detail,PRINT SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Slicing_Software_Version,Text,Normal,,Slicing_Software_Version,Activity Detail,PRINT SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Layer_Height,Text,Normal,,Layer_Height,Activity Detail,PRINT SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Infill,Text,Normal,,Infill,Activity Detail,PRINT SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Supports,Text,Normal,,Supports,Activity Detail,PRINT SETTINGS,Pop-up menu,Supports_List,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Print_Time,Number,Normal,,Print_Time,Activity Detail,PRINT SETTINGS,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Print_Post_Processing,Text,Normal,,Print_Post_Processing,Activity Detail,POST-PROCESSING & NOTES,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Printing_Issues,Text,Normal,,Printing_Issues,Activity Detail,POST-PROCESSING & NOTES,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Printing_Notes,Text,Normal,,Printing_Notes,Activity Detail,POST-PROCESSING & NOTES,Edit box,,,,Shown only when Activity_Type = 3D Printing,
+ACTIVITY,Print_Orientation,Text,Normal,,Print_Orientation,Activity Detail,PRINT SETTINGS,Pop-up menu,Print_Orientation_List,,,Shown only when Activity_Type = 3D Printing,
+DIGITAL_RESOURCE,ChiavePrimaria,Text,Normal,Primary key,,,,,,Auto-enter calculation (unique identifier),,,"Primary key (unique identifier, generated automatically)"
+DIGITAL_RESOURCE,IndicatoreDataOraCreazione,Timestamp,Normal,,,,,,,Auto-enter: creation timestamp,,,Creation timestamp (automatic)
+DIGITAL_RESOURCE,CreatoDa,Text,Normal,,,,,,,Auto-enter: creation account name,,,Account that created the record (automatic)
+DIGITAL_RESOURCE,IndicatoreDataOraModifica,Timestamp,Normal,,,,,,,Auto-enter: modification timestamp,,,Modification timestamp (automatic)
+DIGITAL_RESOURCE,ModificatoDa,Text,Normal,,,,,,,Auto-enter: modification account name,,,Account that last modified the record (automatic)
+DIGITAL_RESOURCE,Digital_Resource_Number,Number,Normal,,Digital_Resource_Number,DIGITAL_RESOURCE,GENERAL INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,Digital_Resource_Code,Text,Calculated,,Digital_Resource_Code,DIGITAL_RESOURCE,GENERAL INFORMATION,Edit box,,"Calculation: ""DR-"" & Right ( ""00"" & Digital_Resource_Number ; 2 )",,,Calculated automatically
+DIGITAL_RESOURCE,fk_Heritage_Asset,Text,Normal,Foreign key -> HERITAGE_ASSET.ChiavePrimaria,,,,,,,,,Link to the related HERITAGE_ASSET record
+DIGITAL_RESOURCE,fk_Activity,Text,Normal,Foreign key -> ACTIVITY.ChiavePrimaria,fk_Activity,DIGITAL_RESOURCE,GENERAL INFORMATION,Pop-up menu,Activity_List,,,,Link to the related ACTIVITY record
+DIGITAL_RESOURCE,Resource_Name,Text,Normal,,Resource_Name,DIGITAL_RESOURCE,GENERAL INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,Resource_Type,Text,Normal,,Resource_Type,DIGITAL_RESOURCE,GENERAL INFORMATION,Pop-up menu,Resource_Type,,,,
+DIGITAL_RESOURCE,Resource_Purpose,Text,Normal,,Resource_Purpose,DIGITAL_RESOURCE,GENERAL INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,Resource_Creation_Date,Date,Normal,,Resource_Creation_Date,DIGITAL_RESOURCE,GENERAL INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,Notes,Text,Normal,,Notes,DIGITAL_RESOURCE,GENERAL INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,Version,Text,Normal,,Version,DIGITAL_RESOURCE,VERSION & DERIVATION,Edit box,,,,,
+DIGITAL_RESOURCE,Related_Digital_Resource,Text,Normal,Foreign key -> DIGITAL_RESOURCE.ChiavePrimaria,Related_Digital_Resource,DIGITAL_RESOURCE,VERSION & DERIVATION,Pop-up menu,Related_Digital_Resource_List,,,,Link to the related DIGITAL_RESOURCE record
+DIGITAL_RESOURCE,Resource_Status,Text,Normal,,Resource_Status,DIGITAL_RESOURCE,VERSION & DERIVATION,Pop-up menu,Resource_Stauts,,,,
+DIGITAL_RESOURCE,Version Date,Date,Normal,,Version Date,DIGITAL_RESOURCE,VERSION & DERIVATION,Edit box,,,,,
+DIGITAL_RESOURCE,File_Name,Text,Normal,,File_Name,DIGITAL_RESOURCE,FILE INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,File_Format,Text,Normal,,File_Format,DIGITAL_RESOURCE,FILE INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,File_Size,Text,Normal,,File_Size,DIGITAL_RESOURCE,FILE INFORMATION,Edit box,,,,,
+DIGITAL_RESOURCE,Geometry Type,Text,Normal,,Geometry Type,DIGITAL_RESOURCE,GEOMETRY,Edit box,,,,,
+DIGITAL_RESOURCE,Vertex Count,Number,Normal,,Vertex Count,DIGITAL_RESOURCE,GEOMETRY,Edit box,,,,,
+DIGITAL_RESOURCE,Polygon_Count,Number,Normal,,Polygon_Count,DIGITAL_RESOURCE,GEOMETRY,Edit box,,,,,
+DIGITAL_RESOURCE,Model_Dimensions,Text,Normal,,Model_Dimensions,DIGITAL_RESOURCE,GEOMETRY,Edit box,,,,,
+DIGITAL_RESOURCE,Scale,Text,Normal,,Scale,DIGITAL_RESOURCE,GEOMETRY,Edit box,,,,,
+DIGITAL_RESOURCE,Measurement_Unit,Text,Normal,,Measurement_Unit,DIGITAL_RESOURCE,GEOMETRY,Edit box,,,,,
+DIGITAL_RESOURCE,Texture_Presence,Text,Normal,,Texture_Presence,DIGITAL_RESOURCE,TEXTURE,Pop-up menu,Texture_presence,,,,
+DIGITAL_RESOURCE,Number_of_Textures,Number,Normal,,Number_of_Textures,DIGITAL_RESOURCE,TEXTURE,Edit box,,,,,
+DIGITAL_RESOURCE,Texture_Resolution,Text,Normal,,Texture_Resolution,DIGITAL_RESOURCE,TEXTURE,Edit box,,,,,
+DIGITAL_RESOURCE,Texture_Format,Text,Normal,,Texture_Format,DIGITAL_RESOURCE,TEXTURE,Edit box,,,,,
+DIGITAL_RESOURCE,Post_Processing_Modifications,Text,Normal,,Post_Processing_Modifications,DIGITAL_RESOURCE,POST-PROCESSING - OPTIMISATION,Edit box,,,,,
+DIGITAL_RESOURCE,Decimation_Optimisation,Text,Normal,,Decimation_Optimisation,DIGITAL_RESOURCE,POST-PROCESSING - OPTIMISATION,Edit box,,,,,
+DIGITAL_RESOURCE,Modification_Software,Text,Normal,,Modification_Software,DIGITAL_RESOURCE,POST-PROCESSING - OPTIMISATION,Edit box,,,,,
+DIGITAL_RESOURCE,Modification_Date,Date,Normal,,Modification_Date,DIGITAL_RESOURCE,POST-PROCESSING - OPTIMISATION,Edit box,,,,,
+DIGITAL_RESOURCE,Repository,Text,Normal,,Repository,DIGITAL_RESOURCE,"ACCESS, STORAGE & RIGHTS",Edit box,,,,,
+DIGITAL_RESOURCE,Access_Location_URI,Text,Normal,,Access_Location_URI,DIGITAL_RESOURCE,"ACCESS, STORAGE & RIGHTS",Edit box,,,,,
+DIGITAL_RESOURCE,Download_Link,Text,Normal,,Download_Link,DIGITAL_RESOURCE,"ACCESS, STORAGE & RIGHTS",Edit box,,,,,
+DIGITAL_RESOURCE,Access_Conditions,Text,Normal,,Access_Conditions,DIGITAL_RESOURCE,"ACCESS, STORAGE & RIGHTS",Edit box,,,,,
+DIGITAL_RESOURCE,Associated_Documentation,Text,Normal,,Associated_Documentation,DIGITAL_RESOURCE,"ACCESS, STORAGE & RIGHTS",Edit box,,,,,
+RESTORATION,ChiavePrimaria,Text,Normal,Primary key,,,,,,Auto-enter calculation (unique identifier),,,"Primary key (unique identifier, generated automatically)"
+RESTORATION,IndicatoreDataOraCreazione,Timestamp,Normal,,,,,,,Auto-enter: creation timestamp,,,Creation timestamp (automatic)
+RESTORATION,CreatoDa,Text,Normal,,,,,,,Auto-enter: creation account name,,,Account that created the record (automatic)
+RESTORATION,IndicatoreDataOraModifica,Timestamp,Normal,,,,,,,Auto-enter: modification timestamp,,,Modification timestamp (automatic)
+RESTORATION,ModificatoDa,Text,Normal,,,,,,,Auto-enter: modification account name,,,Account that last modified the record (automatic)
+RESTORATION,Restoration_Number,Number,Normal,,Restoration_Number,RESTORATION,GENERAL INFORMATION,Edit box,,,,,
+RESTORATION,Restoration_Code,Text,Calculated,,Restoration_Code,RESTORATION,GENERAL INFORMATION,Edit box,,"Calculation: ""R-"" & Right ( ""00"" & Restoration_Number ; 2 )",,,Calculated automatically
+RESTORATION,fk_Heritage_Asset,Text,Normal,Foreign key -> HERITAGE_ASSET.ChiavePrimaria,,,,,,,,,Link to the related HERITAGE_ASSET record
+RESTORATION,Restoration_Start_Date,Date,Normal,,Restoration_Start_Date,RESTORATION,GENERAL INFORMATION,Edit box,,,,,
+RESTORATION,Restoration_End_Date,Date,Normal,,Restoration_End_Date,RESTORATION,GENERAL INFORMATION,Edit box,,,,,
+RESTORATION,Restorer,Text,Normal,,Restorer,RESTORATION,GENERAL INFORMATION,Edit box,,,,,
+RESTORATION,Institution_Laboratory,Text,Normal,,Institution_Laboratory,RESTORATION,GENERAL INFORMATION,Edit box,,,,,
+RESTORATION,Intervention_Type,Text,Normal,,Intervention_Type,RESTORATION,GENERAL INFORMATION,Pop-up menu,Intervention_Type,,,,
+RESTORATION,Condition_Before_Treatment,Text,Normal,,Condition_Before_Treatment,RESTORATION,INTERVENTION,Edit box,,,,,
+RESTORATION,Intervention_Description,Text,Normal,,Intervention_Description,RESTORATION,INTERVENTION,Edit box,,,,,
+RESTORATION,Material_Products_Used,Text,Normal,,Material_Products_Used,RESTORATION,INTERVENTION,Edit box,,,,,
+RESTORATION,Issues_Observations,Text,Normal,,Issues_Observations,RESTORATION,INTERVENTION,Edit box,,,,,
+RESTORATION,Condition_After_Treatment,Text,Normal,,Condition_After_Treatment,RESTORATION,INTERVENTION,Edit box,,,,,
+RESTORATION,Notes,Text,Normal,,Notes,RESTORATION,INTERVENTION,Edit box,,,,,
+RESTORATION,Documentation_Link,Text,Normal,,Documentation_Link,RESTORATION,ASSOCIATED DOCUMENTATION,Edit box,,,,,
+RESTORATION,Restoration_Report_PDF,Container (image/file),Normal,,Restoration_Report_PDF,RESTORATION,ASSOCIATED DOCUMENTATION,Container,,,,,
+RESTORATION,Restoration_Date_Dispaly,Text,Calculated,,,Data_Entry_Sheet,,Edit box,,"Calculation: Case ( IsEmpty ( Restoration_Start_Date ) ; """" ; IsEmpty ( Restoration_End_Date ) or Restoration_Start_Date = Restoration_End_Date ; GetAsText ( Restoration_Start_Date ) ; GetAsText ( Restoration_Start_Date ) & "" – "" & GetAsText ( Restoration_End_Date ) )",,,Calculated automatically
+RESTORATION_ACTIVITY,ChiavePrimaria,Text,Normal,Primary key,,,,,,Auto-enter calculation (unique identifier),,,"Primary key (unique identifier, generated automatically)"
+RESTORATION_ACTIVITY,IndicatoreDataOraCreazione,Timestamp,Normal,,,,,,,Auto-enter: creation timestamp,,,Creation timestamp (automatic)
+RESTORATION_ACTIVITY,CreatoDa,Text,Normal,,,,,,,Auto-enter: creation account name,,,Account that created the record (automatic)
+RESTORATION_ACTIVITY,IndicatoreDataOraModifica,Timestamp,Normal,,,,,,,Auto-enter: modification timestamp,,,Modification timestamp (automatic)
+RESTORATION_ACTIVITY,ModificatoDa,Text,Normal,,,,,,,Auto-enter: modification account name,,,Account that last modified the record (automatic)
+RESTORATION_ACTIVITY,fk_Restoration,Text,Normal,Foreign key -> RESTORATION.ChiavePrimaria,fk_Restoration,RESTORATION_ACTIVITY,,Edit box,,,,,Link to the related RESTORATION record
+RESTORATION_ACTIVITY,fk_Activity,Text,Normal,Foreign key -> ACTIVITY.ChiavePrimaria,fk_Activity,RESTORATION_ACTIVITY,,Edit box,,,,,Link to the related ACTIVITY record
+RESTORATION_ACTIVITY,Documentation_Phase,Text,Normal,,Documentation_Phase,RESTORATION_ACTIVITY,,Edit box,,,,,
+RESTORATION_DIGITAL_RESOURCE,ChiavePrimaria,Text,Normal,Primary key,,,,,,Auto-enter calculation (unique identifier),,,"Primary key (unique identifier, generated automatically)"
+RESTORATION_DIGITAL_RESOURCE,IndicatoreDataOraCreazione,Timestamp,Normal,,,,,,,Auto-enter: creation timestamp,,,Creation timestamp (automatic)
+RESTORATION_DIGITAL_RESOURCE,CreatoDa,Text,Normal,,,,,,,Auto-enter: creation account name,,,Account that created the record (automatic)
+RESTORATION_DIGITAL_RESOURCE,IndicatoreDataOraModifica,Timestamp,Normal,,,,,,,Auto-enter: modification timestamp,,,Modification timestamp (automatic)
+RESTORATION_DIGITAL_RESOURCE,ModificatoDa,Text,Normal,,,,,,,Auto-enter: modification account name,,,Account that last modified the record (automatic)
+RESTORATION_DIGITAL_RESOURCE,fk_Restoration,Text,Normal,Foreign key -> RESTORATION.ChiavePrimaria,fk_Restoration,RESTORATION_DIGITAL_RESOURCE,,Edit box,,,,,Link to the related RESTORATION record
+RESTORATION_DIGITAL_RESOURCE,fk_Digital_Resource,Text,Normal,Foreign key -> DIGITAL_RESOURCE.ChiavePrimaria,fk_Digital_Resource,RESTORATION_DIGITAL_RESOURCE,,Edit box,,,,,Link to the related DIGITAL_RESOURCE record
+RESTORATION_DIGITAL_RESOURCE,Documentation_Phase,Text,Normal,,Documentation_Phase,RESTORATION_DIGITAL_RESOURCE,,Edit box,,,,,

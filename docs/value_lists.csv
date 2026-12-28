@@ -1,0 +1,25 @@
+value_list,type,values_or_source
+Model 3D,Custom values,Yes
+Methodology,Custom values,Photogrammetry | Scanner 3D
+Acquisition 2D,Custom values,Photo | Video
+File Format,Custom values,RAW | JPEG
+Camera,Custom values,Sony ILCE -7RM4A Full Frame 61 megapixels
+Hardware,Custom values,MSI Katana 15 (B12VFK-050IT)
+Software,Custom values,RealityCapture
+Processing Software,Custom values,RealityCapture
+Input File Format,Custom values,RAW | JPEG
+Activity_Type,Custom values,Photogrammetry | 3D Scanner | 3D Printing
+Texture_presence,Custom values,Yes | No | Unknown
+Resource_Stauts,Custom values,Working | Intermediate | Final | Archved
+Resource_Type,Custom values,Master Model | Optimised Model | Interactive Model | 3D Printable Model
+Activity_List,Values from field,"ACTIVITY.ChiavePrimaria (displayed as Activity_Code), only records related to DIGITAL_RESOURCE"
+Related_Digital_Resource_List,Values from field,"DIGITAL_RESOURCE.ChiavePrimaria (displayed as Digital_Resource_Code), only records related to DIGITAL_RESOURCE"
+Intervention_Type,Custom values,Dry Dusting | Surface Cleaning | Consolidation | Structural Treatment | Integration / Reintegration | Protective Treatment | Other
+Activity_Restoration_List,Values from field,"ACTIVITY.ChiavePrimaria (displayed as Activity_Code), only records related to RESTORATION"
+Phase,Custom values,Pre-treatment | During-treatment | Post-treatment
+Digital_Resource_Restoration_List,Values from field,"DIGITAL_RESOURCE.ChiavePrimaria (displayed as Digital_Resource_Code), only records related to RESTORATION"
+Printing_Technology_List,Custom values,FDM / FFF | SLA | DLP | SLS | MJF | Binder Jetting | Material Jetting | Other
+Printing_Material_List,Custom values,PLA | PETG | ABS | ASA | TPU | PA / Nylon | Photopolymer Resin | Polyamide Powder | Gypsum / Mineral-based Material | Other
+Input_File_Format_List,Custom values,STL | OBJ | 3MF | PLY | STEP | Other
+Supports_List,Custom values,None | Automatic | Manual | Tree Supports | Custom | Other
+Print_Orientation_List,Custom values,Flat | Upright | Angled | Custom | Not Applicable
