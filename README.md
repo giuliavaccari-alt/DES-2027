@@ -136,3 +136,9 @@ Attività, risorse digitali e restauro collegati al record di esempio sono dati 
 
 © 2027 Giulia Vaccari – uso non commerciale. Nell'app i crediti sono in **≡ → Credits…** e nell'introduzione.
 
+## Licenza
+
+Questo progetto è distribuito con licenza **[Creative Commons Attribuzione – Non commerciale 4.0 Internazionale (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.it)**: puoi condividerlo e modificarlo citando l'autrice (Giulia Vaccari, DES 2027), ma non usarlo a scopo commerciale. Il testo è nel file [LICENSE](LICENSE).
+
+I dati e l'immagine del bene provenienti dal Catalogo generale dei Beni Culturali (ICCD) restano soggetti alle condizioni dei rispettivi titolari e non sono coperti da questa licenza.
+
